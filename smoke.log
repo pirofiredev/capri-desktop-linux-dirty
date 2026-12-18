@@ -1,0 +1,725 @@
+Capri cross-platform smoke test on Debian GNU/Linux 13 (trixie)
+PASS sprites: all 26 clips, standing and perched, load from the app and split into even cells
+PASS companion: the local bridge keeps its discovery file private, refuses bad tokens and browser origins, caps the body, answers POST /event, ignores GETs and refuses unknown kinds, and removes its file when it stops
+PASS companion rate: 60 events in a minute pass and the next one is refused with 429
+PASS startup voice: her giggle greetings for the morning, late at night and the rest of the day are packed in the app
+PASS files: only named or dropped full paths can be read; contents cannot grant paths; special files are refused and text offsets match Windows
+PASS files: text reads page at 24000 characters and keep contents as data, with home paths and quoted names
+PASS Spotlight keeps completed paths after its deadline and gives a killed process and readers 500 ms to drain
+PASS file search: Spotlight command and replies, quoted paths, cap, deadline, stop and Finder reveal; Linux walk deadline and results
+PASS file search: Linux also walks drives mounted in /media, /run/media and /mnt, once each, within the same deadline and entry budget as home, never pseudo, automounted or network mounts or symlink loops, while local mounts like an encrypted ~/Private are still searched
+PASS website address: timeouts can retry, real refusals expire, and Capri in front falls back through System Events
+PASS website address: Safari, Chrome, Edge, Brave and Arc scripts and replies; Firefox asks for an address; Automation refusal is reported once
+PASS file tools: Mac and Linux availability, local phrases, nickname save/list/open/forget and game controls save/read
+PASS cross file tools: both brain lists, direct phrases, Security gates and phone eligibility match Windows; name and description search, reveal, open and stop use fakes
+PASS cross reading: chosen paths, data framing, text and PDF continuation, DOCX, XLSX, pictures, Windows refusals, scanned-page and picture OCR limits, missing Poppler and chat clear
+PASS cross nicknames: save, reload, list, fake open and forget preserve Windows answers, and platform help describes the available actions
+PASS cross reads without a brain show and keep her cleaned line, like Windows
+PASS No AI still searches files like Windows, but a named or dropped file gets her No AI line instead of being read
+PASS cross drops are heard without their paths, and without a brain she reads and lists them, like Windows
+PASS cross Security without a brain: another message drops a held nickname open, so a late yes opens nothing
+PASS cross help: ordinary file questions and messages naming a path get no app-help facts
+PASS cross reading: a file she may not read says how to allow it on Mac, or that she has no access on Linux
+PASS cross reading: Windows-1252 text falls back the way Windows reads it
+PASS cross reading: DOCX and XLSX parts that unpack past 64 MB or nest past 128 levels are turned away with a plain line, and ordinary ones still read
+PASS cross reading: spreadsheet scratch files are private to their user and leave the temp folder at once
+PASS her files tool finds by name, kind, date and words inside documents, limits to a named folder, says it can't see inside videos, and numbers what it finds
+PASS her file dates read today, yesterday, last week, days, months, ranges, before and after the way they're said
+PASS her moves take numbered results into a new folder beside them, never overwrite, and undo puts each change back in order and removes folders she made
+PASS her renames keep the extension and refuse slashes, make_folder makes one where asked, and undo reverses both
+PASS sorting a folder groups loose files by kind and leaves what she doesn't recognise, and undo works after a restart
+PASS her file changes refuse whole drives, the user folder, system and app folders, and moving a folder into itself
+PASS her files tool reads words in parts, writes only new plain text files, edits exact words or adds to the end keeping line endings, and undo puts the old words back unless they changed it since
+PASS moving, renaming, sorting, writing and editing files ask first on every preset but Blackwall, while finding, reading, making a folder and undo don't
+PASS every files call, finds included, is told to Workspace as tool use before the change it made
+PASS her timeline keeps what she changes on the computer, not her looks, reads, lists or a job's own call, and stays quiet while she undoes or works a job
+PASS her timeline lists what she did newest first and numbered, saying which can be undone and why the rest can't
+PASS undo from her timeline asks first when their SECURITY settings ask before what it would do, like closing an app on Guarded
+PASS undo takes back her newest action or a numbered one, quietly, says plainly when it can't, keeps a failed undo undoable, never runs one twice, and won't close an app with more windows open than the one she opened
+PASS a job's clicks and typing go under one entry with its newest 40 steps, told once when it ends, and undo says they can't be taken back
+PASS her timeline comes back after a restart, keeps no empty fields, and holds her newest 400 things from the last 30 days
+PASS notes and file changes she makes through her tools are kept with a real undo that takes out only that note, a file change put back elsewhere shows as undone, and one she no longer keeps says it can't go back
+PASS her timeline keeps card numbers, emails and their exact words out of a job's steps, and undo by number takes what her list showed
+PASS her undo won't offer to close an app that was open before she opened it
+PASS Night City mode: Cyberpunk 2077 is known by its program, its title and its Steam, GOG and Epic paths, and its launcher, a review tab, its soundtrack, the tabletop game and Minecraft aren't
+PASS Night City mode: her comments, reactions, chat turn, glance and voice chat get their note only while Cyberpunk 2077 is in front or running, and her agent hears once on start and once on close
+PASS Night City mode: asking what it is gets its help, and a question about the game itself doesn't
+PASS Night City mode: its notes keep to Act 1, say she never hacks or does anything in their game, name no characters or places past the city, Arasaka and Phantom Liberty, and leave her default personality and safety lines as they were
+PASS Favourites: her six app kinds and their words resolve (browser, calendar, music, images, editor and chat, with internet, diary, tunes, gallery, ide and messenger), junk and questions don't, three uses four minutes apart make an app hers while a repeat inside four minutes or her own open isn't counted, each count fades 0.95 a day and is dropped under 0.2, apps-used.txt reads back, keeps Windows' pick: and notthat: rows out of the counts and writes them back on save, the app help gives Linux's learning description and Mac's learning-off answer, open my browser opens the learned app or else the first installed known browser and says "I can't tell which browser is yours yet." when there's none, my editor opens the learned editor, and the sampler learns the app in front
+PASS X11 errors: a different managed handler is called without a cast, zero is safe, errors are counted, and one log line survives an early or failed log
+PASS X11 properties: missing, null and invalid replies are ignored; an empty work area uses screen bounds
+PASS voice output: she speaks through pacat, or through pw-cat on a PipeWire desktop without pulseaudio-utils, like Raspberry Pi OS
+PASS late fall and 60 seconds idle keep their anchor with one facing flip
+PASS offset fall and 60 seconds idle keep their anchor with one facing flip
+PASS rounding fall and 60 seconds idle keep their anchor with one facing flip
+PASS clamping fall and 60 seconds idle keep their anchor with one facing flip
+PASS late drag replies confirm without replaying after release
+PASS KWin's final clamp waits for stillness and is taken once
+PASS repeated requests for the same position do not hide a clamp as an offset
+PASS dropped moves trip the stuck detector, 0.6 second replies and clamped answers do not, and later replies clear it
+PASS history is timed without a count cap, seam moves do not trip detection, and expired confirmations clear stuck movement
+PASS confirmations cancel pending mismatches and repeated still reports can correct the anchor
+PASS X11 skips every own process window before geometry
+PASS at most three corrections land in two seconds
+PASS niri detection requires Wayland, an absolute socket and a Version reply
+PASS niri binds the unique app_id and title with satellite's unrelated pid
+PASS niri ledges use active workspace tile rectangles and skip own windows
+PASS a learned 30 pixel working-area origin produces one correctly mapped SetFixed move
+PASS niri keeps one move in flight and sends only the latest waiting target
+PASS niri floats a tiled window once before positioning it
+PASS cancelling niri moves drops the waiting target
+PASS optional niri fields and unbound own app_ids do not become ledges
+PASS niri binding stops waiting after two seconds
+PASS niri matches outputs by name and changes monitor before positioning
+PASS niri recognises requested animation paths and outside movement
+PASS late earlier layouts and clamped tiles do not establish a working-area offset
+PASS niri frames UTF-8 JSON lines and caps replies at 4 MiB
+PASS niri requests stop after two seconds
+PASS a broken niri event stream reconnects once a second and logs its failure once
+PASS niri gives no pointer position and rejects ambiguous window identities
+PASS labwc detection needs labwc's process, desktop name or Wayland lock with XWayland, and leaves Hyprland and other wlroots desktops alone
+PASS resources numbers: memory from MemTotal and MemAvailable, MB and GB as her panel shows them, CPU 14% · RAM 9.6/16 GB and its honest - when a value is unread, and NVIDIA's own card figure
+PASS resources sampler: /proc/stat's two samples give the processor's busy share and each program's CPU, /proc/statm its resident memory, her brain counts as Capri's, chrome groups ×2 and stays under OTHER PROGRAMS when an unrelated init process is listed, a kernel thread isn't a program, an AMD card's sysfs figure gives its use and memory, and per-program graphics card use stays - when it's unknown
+PASS resources graphics: NVIDIA's own tool is asked only when its driver is here, one card's row reads RTX 4070 (12 GB) and a second card's row doesn't leak into its name, and Intel graphics or no card say this computer doesn't share graphics card use, without running anything
+PASS resources help: Resources: Mainframe > CAPRI > Resources, at the bottom of the main page, opens a panel under the Mainframe with your CPU, RAM and GPU right now. In the CPU and RAM bars Capri's share is cyan and everything else is red. CAPRI lists her own parts, like the app itself and her brain, and OTHER PROGRAMS lists what else uses the most, grouped by name. RAM is each program's resident memory. GPU use is the card's total, from NVIDIA's own tool or an AMD card's sysfs figure; it doesn't name each program's share, and Intel graphics don't share theirs.
+PASS shared mod hooks: Sending preserves metadata, trims and caps at 4000
+PASS shared mod hooks: Sending falls back to unchanged original on null text
+PASS shared mod hooks: Sending cancellation skips later hooks
+PASS shared mod hooks: Replying chains changes and Replied reports the delivered line
+PASS shared mod hooks: Speaking cancellation keeps the line silent after all hooks run
+PASS shared mod hooks: WithinTime delegates defer the snapshot; empty veto passes
+PASS shared mod hooks: Veto sees the live hosts, collapses whitespace and caps at 300
+PASS shared mod hooks: Veto exact fallback for an empty reason
+PASS shared mod hooks: Context reports errors, drops blanks and enforces 300/2000 limits
+PASS shared mod hooks: Tool metadata is sorted ordinally
+PASS shared mod hooks: Tools retain unknown, empty and over-limit results
+PASS shared mod hooks: Tool failure and timeout text stay exact
+PASS shared mod hooks: Message skips sender and non-matching case-sensitive recipient
+PASS shared mod hooks: Message preserves sender, topic, and data
+PASS shared mod hooks: Notes retain the safety preface and order
+PASS shared mod hooks: Empty notes clear; Clean trims and truncates
+PASS shared mod hooks: Timer posts without running inline
+PASS shared mod hooks: Cancellation blocks an already posted callback
+PASS ModsShared: dispatch, veto, 2s context cache, ReadKeys, SetLevel clamp, ICapriMemory, ICapriTimers and ICapriBrain helpers
+PASS name listening: an unknown session lock never bars her, Hyprland and logind's LockedHint still stop her, idle is never read as locked, and her tick keeps the logind answer instead of a busctl each frame
+PASS name listening holds: a real lock pauses her without re-saving each tick and a lost answer after it never resumes her, a detected unlock asks her back without the activation warning unless another control bars her, a saved hold skips the startup start and says why, and turning the switch on re-probes the lock with the agreed warning before YES or NO
+PASS name listening corrections: a desktop with no Hyprland snapshot is unknown rather than locked and never writes a false hold nor saves, an explicit Stop outranks a later lock and its unlock with her epoch untouched, a real lock while listening pauses her exactly once and its unlock resumes her once without the activation warning, a hold saved across a restart still resumes exactly once on a detected unlock, and the limitation note shows only when she really starts listening and never over the microphone chooser's line
+PASS name listening review: a context change while the screen is locked drops the hold and never resumes on unlock, the recovery answer re-checks the lock and keeps the hold for a later unlock, the limitation note shows only for an activation that really starts and never for a refused one, and the real tick keeps polling while held so a detected unlock resumes her exactly once
+PASS name listening lenses: a present Hyprland desktop with no snapshot defers to logind instead of dropping the signal, a relock during the resume keeps a hold that a later unlock can use, a tick reads the lock once and still pauses her as a lock, and every message sent while the switch stays on says off and on
+PASS name listening verifier: a stale answer after an explicit Stop changes nothing, a context change under a lost signal drops the old hold for good and a hold remembers the context it was taken under so a change made while Capri was closed is caught at startup, every observed lock persists even when a relock lands at the start gate or turns unknown there, and the live tick reads the lock exactly once, decoder update included; the settings tip still shows the lock limitation after truncation
+PASS name listening hygiene: every check group restores the fields, delegates, the speech handler and logind's cache it touches, and none leaves Saved.Placed, the lock hold or its context behind
+PASS Mac system quit: cleanup runs once and shutdown closes Mainframe, its sheet and the pet
+PASS Mac window close: Mainframe closes with the pet gone and no close is vetoed during quit; Linux keeps its close policy
+PASS Mac shutdown fallback: a stranded window cannot keep the lifetime open
+PASS Mac quit deadline: it stays armed after lifetime exit; failed cleanup still reaches shutdown and saving
+PASS Mac quit outro: her own Quit plays her outro before cleanup, a second request or a failed outro leaves at once, and a failing exit code is kept
+PASS cross update news: older, missing and different versions show fixed text once without a brain, save the version and stay quiet on another start
+PASS fresh cross installs save their version without update news
+PASS cross update news waits for the startup hello, the user and a free moment outside hiding, chat, speech, jobs and full screen
+PASS cross update news uses her brain's system line, facts and language, saves after delivery and falls back to text if the brain fails
+PASS cross news that finishes while busy stays pending and returns when free
+PASS her build version and the version her updates compare are the one in her update news
+PASS cross What's new finds this version's Mac and Linux facts and paths without Windows-only features, including without a brain
+PASS Program.Guard: a bug in a click or timer goes in errors.txt as its innermost type and message with up to four stack lines, the same one from the same place once a minute, and she carries on; smoke runs still fail on it
+PASS companion guard expiry: a guard the plugin set is dropped when no companion event arrives for 30 s
+PASS InkShared constants, Request, Teaches, Explained, ScreenRequest, Valid, Rows, Coordinates, Parse and edge cases
+PASS Mac ink: shapes, timed strokes, click-through, add, replace, clear, optional listen access, one permission request, held Esc and platform lists
+PASS ink draws on the second monitor, keeps both monitors on add, advances and clears every overlay, and closes partial failures
+PASS Mainframe's buttons, pickers, switches, sliders and drop-downs go through Program.Guard like her menu, so a bug behind one is written down and she carries on
+PASS companion allowlists: react, guard, ambient, show, quiet and say refuse unknown names, missing or wrong-typed values and bad text, while state answers with a set guard and an ambient event is accepted
+PASS onboarding: every look is real colours in her five slots, Hers is no colours at all, and each is found again from what's saved
+PASS onboarding: the first job offers three or four real jobs her hands can do on this system, and a typed one is trimmed and capped
+PASS onboarding: her vibe is her existing reply length, Chill to Chatty, with no setting of its own
+PASS first run: the card is only for a brand-new install or one quit part way, and an older settings file reads as done and never shows it
+PASS first run: Skip moves on without downloading or saving a name, Skip all ends the card, and the step is saved only while it's up
+PASS first run: Next starts her own brain once, saves the name, a vibe sets her reply length and a look recolours her live until Hers puts her colours back
+PASS first run: a job picked before her brain is in is kept, she says so once, and it's sent exactly once the moment it is
+PASS first run: a card quit part way comes back on the same screen, and a job typed or picked with her brain in goes to her right away as if typed
+PASS clones: 300 then 3000 copies share one overlay per screen, exact queued counts without a cap, bounded wandering and Esc clears every overlay
+PASS clones and hologram: Mac dispatch and Linux gaps; stop and enough clear all copies with or without a brain
+PASS hologram strips stay cached by clip and facing and are released when switched off
+PASS turning hologram off during a Mac ride keeps her body transparent to clicks until the ride ends
+PASS hologram: drawn sprite pixels tint at 60 percent, off restores them, three passive surfaces pass clicks, and saved settings retain the switch without native calls
+PASS unreadable settings: missing cross.json stays quiet, damaged settings are copied as they are, only the error type is logged, and one notice names the real folder after startup
+PASS Mac arranging: scripts for maximize, all four halves, move, resize and screen transfers respect the menu bar, Dock and a screen to the left; restore remembers bounds
+PASS Mac arranging: per-screen Retina points, pixel pointer selection and maximize size; vanished window indices are skipped inside the walk
+PASS Mac arranging: ten second runner, timeout guidance, process guards, Accessibility -1719, optional minimization and untitled window indices
+PASS Mac arranging: quoted titles, relative measures, cancellation, refused bounds and permission guidance use fake commands
+PASS Mac arranging: native dispatch is wired, pinning stays missing on Mac, and Linux keeps its existing gaps
+PASS Mac and Linux reminders route, save, reload, fire once in her bubble, raise and restore overlays, and say missed reminders at startup; stopwatch starts, checks and stops on a fake clock
+PASS saved routines reload and run their steps through the shared plan seam
+PASS reminders speak their Windows words with a fake voice and playback; silent reminders keep their bubble
+PASS Mac named seating matches app PID and scaled bounds to a tracked window, or says it cannot; missing Accessibility is reported; Linux named seating retains its move checks
+PASS KDE Wayland and niri sitting match tracked app names, with KDE window titles, and reject partial or missing names
+PASS mini player Mac focus return uses a guarded AppKit activation, skips other apps and reports a timeout without opening an app
+PASS PDF text: a small PDF routes through PDFKit on Mac or pdftotext on Linux with quoted paths and data framing; missing pdftotext names apt, dnf or pacman
+PASS a locked PDF on a Mac says to unlock it
+PASS asked update checks: Mainframe and the tray report failures and the current version, background failures stay quiet, and a click during a running check gets its answer
+PASS appimage called-off restart: the copy goes, the helper is stopped, and Restart works again
+PASS appimage read-only folder: the restart goes, Get Capri comes back for the session, and she says the folder is read-only
+PASS appimage update flow: a background download offers Restart Capri once, a refused restart says why and keeps her running, a failed download still offers the page and says why when asked
+PASS appimage update addresses: only https github.com under capri-desktop's release downloads, with no port, user, query or fragment; a move goes only to https
+PASS appimage per CPU: x64 takes Capri-linux-x64.AppImage, arm64 takes Capri-linux-arm64.AppImage, 32-bit CPUs take none; on X64 she looks for Capri-linux-x64.AppImage
+PASS appimage checksum list: one or two spaces, a tab, CRLF and a leading star read; each CPU gets its own line; the name missing, listed twice, in other case or only for the other CPU is refused
+PASS appimage releases: older, same, newer, four-part and junk versions; with both CPUs' AppImages each CPU takes its own; a draft, a prerelease, a missing AppImage or checksum list, only the other CPU's AppImage, either listed twice, and an empty or oversize AppImage are refused
+PASS appimage download check: the right size and SHA-256 pass, a wrong size or hash fails
+PASS appimage restart environment: the runtime's variables and anything inside the old mount go, PATH keeps the rest, extract-and-run carries over
+PASS appimage copy mode: owner can read and run it, group and others never write to it, setuid and setgid go
+PASS appimage copy errors: no write access and a read-only filesystem count as read-only, a full disk or quota as full, anything else as neither
+PASS appimage rollback notice: a last log line saying this version didn't take is told once; another version, a later success or a told line is not
+PASS appimage swap script: sh -n passes; with spaces, quotes and a leading dash in the path it waits for her, swaps, starts the new one and keeps it, or puts the old one back when the new one dies and logs it so she can tell them
+PASS mac update picks: Apple Silicon and Intel each get their own zip, and her Info.plist's id and version read back
+PASS mac update releases: older and same are skipped; a draft, a prerelease, a missing zip for this chip or checksum list, a zip listed twice, an empty, oversize or foreign zip are refused
+PASS mac update bundle: she finds her own Capri.app, not another app's or a translocated one, its fingerprint follows files and modes, and a wrong id or version is refused
+PASS mac update swap script: sh -n passes
+LIMIT mac update download, swap and relaunch run only on a Mac
+PASS uninstall plan on a Mac: only her own Capri.app (her bundle id) is chosen, another app's bundle and a loose program in Downloads are left with a by-hand note, and her LaunchAgent is listed
+PASS uninstall plan for an AppImage: only a regular file whose name starts with Capri, that she was started from, is chosen; another name, a link and a missing file are refused with a by-hand note
+PASS uninstall plan for a tarball and packages: her unpacked Capri folder is chosen; Downloads, /usr/bin, a source checkout, a lone file and a folder beside her home are refused; a package install is left alone with the pacman command
+PASS uninstall data folders: her Capri folder is listed only when they choose to delete everything she knows, follows XDG_CONFIG_HOME and her real app data folder, and an unknown home removes nothing
+PASS uninstall helper: paths reach the sh script as six arguments (odd characters kept whole), the script holds no path of her own, waits on her pid with kill -0, and is started detached by a launcher that only forwards its arguments
+PASS Shard keeps keys out on Mac and Linux: fake keys in voice-key, brain-key, brain-free-key, brain-paid-key, brain-server, a custom provider's key file, voice-fish-key and voice-openai-key, a Remote relay secret, her native account owner, a plug-in's password, errors.txt and her brain, provider and Remote settings in cross.json never reach the file, raw, unpacked or inside a mod; a saved key and a pasted key-shaped line in her notes come out as [key left out], a mod with a key in it stays behind and is named, and every path in the zip has forward slashes
+PASS Shard round trip on Mac and Linux: personality, notes, memories, sys.md, nickname, replies, answer language, ElevenLabs voice, pitch, pace, robot, glitch, layers, volume, size, Mainframe colours and mods on or off carry to a second profile; a part the shard lacks is cleared, not merged; that profile's key files, brain, provider, voice service and Security stay; and who she was is backed up first as a shard
+PASS Shard keeps this PC's lists on Mac and Linux: a shard with an empty never-watch list keeps the apps the Mac never watches and its Doomscroll sites while its ask-about-me comes across, the result says the backup is for this PC only, and going back brings sys.md back byte for byte
+PASS Shard from Windows: a shard written by the exporter with Windows' own settings.json and Windows line endings goes onto a Mac profile, her replies, English, volume, voice, layers, looks, words and mods landing the way the Mac shows them, and goes back out with Windows' free voice style, HD voice, reply length and silent volume as they were, while a change made on the Mac wins
+PASS Shard refusals on Mac and Linux: a shard from a newer Capri, one with no or a nonsense version, another format, no shard.json or settings.json, broken JSON, a stray key file, a path that climbs out, starts at / or uses Windows' backslashes, a code mod, junk bytes and a file cut in half are each turned down with a plain reason, before any backup, with nothing of hers changed
+PASS a line goes to screen readers once, as plain text, and a repeat inside 2500 ms or a blank line is held back, as on Windows
+PASS her bubble line goes to screen readers once it's all typed out, never partway, again on redraws or when her voice for it turns up, and the same line in a later bubble goes again
+PASS on Linux her line goes once to Orca's PresentMessage on the session bus, under Orca 51's service name or 49 and 50's, in order, and never starts Orca
+PASS NativeAccount OpenURI D-Bus portal validates authorize URLs and NetGate, subscribes before OpenURI, handles actualPath != handlePath, rejects non-zero/timeout/missing portal and cancels cleanly without logging URLs
+PASS offline help: she names Set up her brain and Change in the Mainframe without a model name
+PASS LookShared Cells, Indic, Myanmar, RightToLeft, Cut, Thai, Unspaced, Letters, Joins, Ends, Fill, Wrap, Kept and Takes
+PASS fake crash: no activation, Windows holds only, 40 ms hold checks, polled Mac Esc, Linux click fallback, screen changes, one permission line, five-second limit, stale callbacks and failure cleanup
+PASS fake crash drawing: Mac power symbol, four restart messages and window selectors; Linux console panic text
+PASS fake crash windows never ask for focus or a taskbar button
+PASS provider errors: raw details stay in the BRAIN note, her reply points there, and told and offline lines keep their wording
+PASS LookoutShared constants, Prompt, Matches, Changed, Read, Run, Tick throttling, Deliver, End, Close and edge cases
+PASS watch_for checks every three seconds, skips still frames for thirty seconds, sees small changes and delivers one held alert
+PASS watch_for repeats after clearing, stops one or all and drops an in-flight hit after stop
+PASS watch_for matches Windows with shared looks, no timeout or count cap, and no capture after quitting
+PASS watch_for reads numbered alerts and NONE, ignores junk and follows her language
+PASS watch_for reports simultaneous conditions on successive looks and retries a failed brain every thirty seconds with one warning
+PASS watch_for ends watches only on a null capture and retries cancelled, locked or unreadable looks every thirty seconds with one warning
+PASS watch_for dispatch, direct and written requests, seeing and blind catalogs work on Mac and Linux
+PASS watch_for stays missing on GNOME Wayland or without quiet tools and stays available on Mac, KDE, wlroots and X11
+PASS AnimationsShared: strip discovery, move checks, dirty/fits/pack, frame state, step/retime, natural sort and edit paths
+PASS Remote core JSON: values and text round-trip, malformed JSON and UTF-8 fail, and control and chat messages keep their protocol fields
+PASS Room tools share the pose mapping and only done carries a known move
+PASS Remote core crypto: RFC keys, separate contexts, confirmation, strict base64url, envelopes, all six rejection reasons, ordered receive, concurrent send and sequence exhaustion
+PASS Remote core QR: known pairing text makes a 49-module matrix with finder, timing and alignment modules; version one's unmasked matrix holds HELLO WORLD's exact byte-mode payload
+PASS Remote core protocol vectors: all 126 checks in remote/test/vectors.json
+PASS Remote core pairing and sessions: desktop Allow and Deny, saved keys, token hashes, hello features and fresh keys, chat source and deduplication, sequence failure, leave, revoke, relay timeout, QR expiry, replacement and close, and Stop
+PASS pairing links refuse link-added phones, limit each phone to one ask a minute across sessions, save the parent's id and revoke its known link children; Remove all phones queues all 16 relay revokes and starts a fresh room with no phones
+PASS job messages reach both live phones, open with each phone's keys, batch steps, stay at five frames a second, drop frames from a replaced session and keep a phone that fell behind to the newest 30 steps
+PASS web push encryption matches RFC 8291 appendix A byte for byte
+PASS web push decrypts, round-trips with fresh keys and salt, and refuses a tampered body
+PASS AES-128-GCM matches the NIST test cases 1 and 4 and refuses a tampered message
+PASS VAPID token has the right aud, exp and sub and its ES256 signature verifies
+PASS push endpoints on FCM, Mozilla, Apple and Windows hosts are taken and lookalikes, http, ports, user info, IPs and long ones are refused
+PASS P-256 points are checked on the curve and the public key rebuilds from the private scalar
+PASS phone notifications: her push key, the Android app's in-session notify only while it's away, her answer to an away phone, web push posted encrypted to the phone's own push service with VAPID, other hosts refused, gone subscriptions forgotten, and all of it saved with the room
+PASS chat.seed protocol: unoffered refusal, feature opt-in, validation, deduplication, empty forget, and strict Phone.Chat FIFO ordering across pictures and text
+PASS cross website TLS on loopback accepts local fixture trust and rejects wrong host and untrusted chain
+PASS website redirects recheck DNS and block mixed public and private answers before connecting
+PASS website checks start empty and respect both Privacy and Offline mode
+PASS shared website save, offline blocking, scheduled baselines, change alerts and reload through cross storage
+PASS topic alerts draft from chat, discover public sources, verify quotes, skip repeated events, use the news fallback and honor pause, brain off and Remote boundaries
+PASS page conditions alert on a match, stay quiet for unrelated changes and re-arm after a confirmed reversal
+PASS stock alerts verify fresh quotes, percent thresholds, model conditions, no repeats, rebound, overnight gaps, key isolation and reload
+PASS pausing during a model request discards the pending verdict
+PASS her memory on Remote: notes, chat memories, game notes and chat days list with stable ids; edit, forget, add and forget a day change only that, refuse personal details and stale ids, drop a forgotten day's waiting lines, undo puts each back once, forget everything keeps her game notes, and the list fits the link
+PASS Remote core store: missing, saved and read, damaged, unreadable and failed writes stay distinct; partial writes and failed replace keep the old record; restart, relay identity, cascading revoke and Remove all keep the complete state
+PASS Remote core disk missing: no record is Missing, and Load leaves temporary files alone
+PASS Remote core disk round-trip: a fresh store reads the same state and relay, including a curly apostrophe, accent and emoji
+PASS Remote core disk replacement: the next save replaces the whole record and leaves no temporary files
+PASS Remote core disk mode: saves use exactly user read and write, loads tighten group and other access, and a wrong mode does not block saving
+PASS Remote core disk damage: invalid UTF-8, JSON and schema stay Unreadable with their bytes unchanged; Save can replace them
+PASS Remote core disk first save: a missing folder stays missing on Load and is created by Save
+PASS Remote core disk failure: an unusable file name reports access trouble and a failed move removes its temporary file
+PASS Remote core disk paths: group-writable folders, linked files and folders, and an ancestor with no read permission work; Save replaces a file link and keeps its target bytes
+PASS Remote bridge: a typed phone turn answers its phone once with its message id and shows the PC bubble; desktop chat stays local
+PASS Remote bridge: tools send running then done or failed with the same id and fixed labels, without arguments, target names or results
+PASS Room frames: sit, sit on and sit up send sit; lie down sends lie_down; running has no move, native pose refusals, window errors, failures and throws have no move, and other tools and the absent heart animation send no move
+PASS Room frames: a refused tool sends running and failed without a move; Security holds and their no send no tool progress or move
+PASS Room direct turns: plain sit without a brain sends running then done with sit; refusals and throws send failed without a move; a tool that can't work here answers with its reason and no tool row; a turn ended after its ticket sends no tool or answer and does not move; one ended during its pose sends no result, move or answer
+PASS Room frames: replacing a phone turn before dispatch sends no tool frames; replacing it during a tool drops its completion and move
+PASS JPEG and PNG headers reject 12000 by 12000, truncated and 1569 pixel pictures without decoding; 1568 decodes and small fake images fail
+PASS Sealed remote pictures reach the host once after decoding; refusals get only errors, another phone stays live during decoding and old sessions cannot dispatch
+PASS pictures decode one at a time across links in arrival order; each phone keeps picture and text order while call audio, pongs and other phones stay live
+PASS a picture waiting behind another look gets its receipt once decoded, its resend is never looked at, and a text queued behind it is still answered after the session changes
+PASS cross pictures: hello offers pictures and no call; JPEG and PNG each reach Brain.See in memory once, get one receipt and normal answer, pass the description to her turn, and resends are dropped
+PASS cross picture refusals: 1569 pixels, a truncated header, wrong MIME and bad base64 fail before decoding; an empty PNG body fails decoding; each gets only bad-message with re and no brain call
+PASS cross picture brains: blind and Codex brains return the shared sightless line without looking; echoed bytes are redacted from descriptions and errors
+PASS cross stale pictures: a new session, revoke, Remote off or quit during decoding prevents any brain call; the same changes during a look prevent its normal turn and answer
+PASS cross queued pictures: later chat waits for turn entry; replacing the session drops a picture waiting behind another phone, releases its callback and still answers the queued text
+PASS cross picture disk check: the test data folder has the same entry list before and after valid, invalid, blind, echoed and stale pictures; no encoded bytes enter chat history
+PASS cross picture brain turn: a picture answered by her own brain writes her history and chat.json under the test data folder; no file there and not the brain log holds its base64 or base64url bytes or a slice of them, and chat history holds no image
+PASS a phone picture under No AI gets her No AI line and never reaches a brain, like Windows
+PASS cross picture words: only their typed words reach phrase plans, native job requests, Mainframe, files, memory tools, missing-tool checks and mods; every description reaches one full brain turn without tool rows
+PASS cross picture-only turns keep their reaction, shown mark and full history; a picture name leaves her asking, and a picture clears the previous phone Security question
+PASS their own cross Mainframe words beside a picture run directly with tool rows, keep the shown mark and full history, and pass the picture to her next brain ask
+PASS cross picture history keeps its full text and separate typed words after loading; its description and read-only follow-ups cannot become a tool or note
+PASS cross mid-job pictures reach the answering brain with the full description, plan nothing and leave the fake job running
+PASS Remote bridge: the early reminder worker keeps its phone context and uses the same tool progress and accepted reply path
+PASS Remote bridge: a fake stalled model retries with the same phone context, tool progress and original message id
+PASS Remote bridge: Open off asks that phone, another phone cannot consume the question, its own yes runs once through Security.Resume, and repeated or unrelated answers run nothing
+PASS Remote bridge: the installed mods' ToolUsing veto still stops a phone tool before dispatch
+PASS Remote bridge: a mod-taken line and a whitespace-only message close empty without calling the brain
+PASS Remote bridge context: the previous worker context is restored before hold cleanup, including when cleanup throws
+PASS phone file tools on Mac and Linux: brain dispatch runs search, show, open, stop and nickname save/list/open/forget with progress frames; direct named reads and nickname phrases keep Windows answers
+PASS Remote bridge boundaries: job change and terminal starts stay at the PC; later tools and her own answer survive; direct phrases and TerminalJobs starts keep the boundary
+PASS Remote bridge ordinary tools: job status and stop, terminal status/read/stop, mod tools, quit, updates and animate run; plain stop and cancel keep their PC meaning; unavailable tools keep their own reason in dispatch and early phrases on both platforms
+PASS Remote bridge answers: bare yes, ok and sure reach the brain; cancel, stop and usual declines clear the phone approval and later yes runs nothing; an open get-to-know box never turns the phone line into PC input
+PASS Remote jobs: encrypted two-phone frames cover jobs feature, held allow once and deny, native send allow/no/stop, Linux stream permission, fallback observation, detached held questions, private typing labels, ordered coalesced steps, hello replay, bad commands, stop and Recent
+PASS Remote bridge: a PC native job's fake input types once and records its private value; later phone text masks it, redacts keys, scrubs a known key and bounds clean output while the PC bubble keeps its text
+PASS Remote bridge cancellation: replacement and detach keep the same running-job guard as Hear and leave her PC job's brain alone
+PASS Remote bridge completion: tickets moved during thinking, speech preparation and just before showing close once and serve the next phone; the phone has its words while fake speech is still blocked; later bubbles and voice cannot change its answer
+PASS Remote bridge local output: while a phone waits, a saved due reminder runs CheckReminders and ReminderSay once, and Talk.Notice shows a notice; both reach the PC bubble, neither sends to either phone, and the phone turn stays current
+PASS Remote bridge: two overlapping phones keep their own answers; a newer same-phone message closes the older request once and takes its reply
+PASS Remote bridge: revoked, disconnected, reconnected, replaced-link, off and quitting workers start no tool and send no reply; already queued events are rejected on the UI thread and discarded links are stopped
+PASS Remote bridge storage: empty views never poll; passing open errors keep On and retry at turn-on, a sheet action or launch; damaged data stays latched until remove-all; Allow, first-store, revoke and remove-all save failures keep Remote on with pending retries, including every action and stop; unsaved removals stay visible until saved
+PASS Remote bridge save order: queued pre-revoke copies and copies delivered after the newer same-link save are dropped; stop before a posted removal still saves it; old links cannot overwrite a changed relay or remove-all
+PASS Remote bridge lifecycle: smoke requires fakes; missing state is kept and saved; good and equivalent-relay state stays; changed relays rotate; old saves cannot cross links; damaged data stays untouched until remove-all; failed saves keep live phones working and say what was not saved
+PASS Remote bridge view and settings: status, readiness, QR, asking phone, safe paired devices, online state, host and note follow the link; pair, close, allow, deny and offline cascading revoke work; On and Host default, save and survive Kept/Newest
+PASS Remote bridge quit: starting quit stops the old link, the file editor can keep the app open, and Remote returns while the draft is kept; no irreversible quit is invoked
+INFO Remote bridge: 6902 ms
+PASS cross brains: hello offers brains and no call; get and use match the Mainframe; a PC rung change reaches the phone that asked and no other phone
+PASS cross brain keys: checking then saved, with no thinking bubble or new answer ticket on the PC; the free and paid Mainframe stores, Capri code spelling and private file mode; a PC notice names the phone and brain; a phone's key gets the still-checking words while a key typed on the PC is checked; typing and forgetting on the PC notify a watching phone even when its saved-key flags stay the same
+PASS cross key refusals: provider refusals, one repeating the key and its last four, and ordinary failures use the Mainframe note without saving; unknown keys, trimmed first like the key box even with a newline, a tab or padding past 400, a short junk key that leaves the note's words whole, paid keys under medium and PC-only plans use their fixed words; retained-plan state matches the Mainframe
+PASS cross pending keys: one fake check at a time; a PC rung change gets the changed-on-PC words; advancing the test clock gets the 90-second timeout words, and a key sent again is checked and saved while the timed-out check still runs; both late results leave her brain and store alone
+PASS cross malformed brain asks: unknown rungs, bad ids, wrong key rungs, missing, empty, long and control-character keys get bad-message with re only for a brain.key's good id, never for brain.use, as on Windows
+PASS cross ended brain asks: left, replaced session, revoke, Remote off and quitting drop queued get, use and key asks and held key results; no frame, saved key or brain change; subscriptions end with the session
+PASS cross key privacy: all decrypted frames omit each key and its last four characters, even after a refusal that repeated them; fake provider logs, crash text and errors are scrubbed; every smoke data file except the Mainframe key stores is free of phone key text, including chat, notes, memories, logs and transcripts; no chat brain call
+PASS cross chat.seed: feature opt-in, replacement with Typed=null, FIFO ordering before chat.send, duplicate id ignore, empty forget, UTF-8 byte & turn limits without wiping history, PlanBrain, ClaudePlanBrain, NoAi, and zero TranscriptPath/MemoriesPath writes
+PASS Remote sheet views: every sample draws and fits at 100%, 125%, 150% and 200%; both phone pages fit; saved pictures cover every view, large QR, approval, seven phones and long text
+PASS Remote saved pictures: every PNG has more than one colour; saved QRs match every encoded module centre and every pixel across all four quiet borders
+PASS Remote QR pixels: the drawing helper gives equal whole device pixels and four quiet modules inside the cut plate for four zooms, four render scales and fractional scrolled origins
+PASS Remote sheet controls: switch, pair, new code, Allow, Deny and one close callback; double presses, changed ids, reorder, removed ids and mutual cancellation; both pages and correct revoke ids; host refusal persists and acceptance clears it
+PASS Remote sheet keys: real routed Enter downs hold Revoke as phones slide, Remove all, Remote, the host box and every button; key up and lost focus release holds; Space presses Revoke, Remove all and Remote once on release; tab indices follow creation order
+PASS Remote sheet lines: unknown status is OFF; notes appear once; refusal survives changed notes and polling, and clears on edits, changed saved host or accepted save; focused edits survive a changed saved host; phones say CONNECTED or ADDED with the local date
+PASS Remote streaming: QR stays hidden until Show QR, a new code or streaming change hides it again, and a paired phone's link is named and never becomes a QR
+PASS Remote sheet reader failures: visible and streaming-revealed QRs are cleared before the reader error escapes; recovery works and streaming requires a fresh reveal
+PASS Remote sheet text checks: wrapped captions in one-line boxes and dropped switch hints are reported; long names with ellipses fit
+PASS Remote sheet wired notes: a refused host keeps the real link word and one reader note through polling and changed notes; edits, an equivalent accepted save and a changed saved host clear the refusal
+PASS Remote key: CAPRI position, size and screen-reader name; Outside, Overlap and TextFits pass at 100%, 150% and 200%; off, on and connected; one owned sheet, reuse, page route, close and owner cleanup; remote-key-100.png
+PASS Remote sheet path: switch on, Allow pairs a made-up phone, one fake website tool sends running and done plus one encrypted answer only to that phone, the PC bubble answers too, and two Revoke presses stop further input
+PASS Remote sheet opening: OpenRemote uses the Mainframe's 150% zoom and final dimensions before the managed opening event, ownership and opening Sync; reuse needs no native activation event
+INFO Remote sheet: 2999 ms
+PASS Mainframe wheel: a trackpad swipe with a little sideways drift still scrolls up and down and moves as it comes, a wheel notch glides, and Shift turns the wheel sideways
+PASS her own ears: she finds the speech models you put in her ears folder and hears each language with the one that knows it, SenseVoice for Japanese and Parakeet for English, unless you picked one that's still there, and with no model for her language she keeps TALK on the widest one she has
+PASS glitch in: she glitches onto the screen when she starts, then drops
+PASS doomscroll guard's shared rules: window titles alone, the sys.md sites and never watch lists, nudge, perch, sulk, five more minutes and the cheer
+PASS Privacy lists each place and group, adds new hosts, and applies the switches and Offline gate.
+PASS weather: off until they turn it on, then Open-Meteo answers now, days, the weekend and rain for their city or a place they name, warns once a day about extreme weather, reminds about umbrellas, and never looks anyone up by IP
+PASS her window is see-through
+INFO window list: X11
+PASS falling: she drops in from the top of the screen and sits on the bottom of the work area
+PASS drag and drop: grabbing her lifts her off, dropping her near a ledge makes her fall and sit on it
+PASS Linux drag follows the desk pointer while the reported window position lags
+PASS drag sends one move per frame to the newest point
+PASS left release lands at the current pointer before dropping and clears pending moves
+PASS Shift-release finishes a pending drag and sits at the pointer
+PASS a press under five pixels stays a click
+PASS a missing or failed desk pointer uses PointToScreen for press, move and release; five pixels starts a drag
+PASS a bug part-way through a press or a drop leaves her whole: a failed screen point leaves her unpressed with no capture, and failed ledges still end the drag with a fall, which stops if they keep failing
+PASS her window losing focus mid-drag lets go of her with a drop, since Avalonia rarely says a grab was lost
+PASS a drop with less than half of her on a screen and nothing to land on brings her back, and a drop the floor can catch lands without moving her first
+PASS on Linux position corrections wait until she is still, including a refused move, and late confirmations of her own moves never step her back
+PASS asked moves on Mac and Linux use her walk, perch and laydown clips, keep her in the work area, land on real seats and stop for dragging, naps and work
+PASS sit up and hop off end their moves, losing the cursor drops her safely, Linux finds a named window and Mac keeps its named window gap
+PASS non-job tools and Mac shortcuts keep moves running, job input holds stop moves, background stops post without waiting, and rides restore hologram click-through
+PASS the phone's pose result check reads her Mac named-lying refusal as failed and her sit, lie, walk, wander and hop answers as done
+PASS late reports through MoveTo keep a pop-in fall and 60 seconds idle still
+PASS offset reports through MoveTo keep a pop-in fall and 60 seconds idle still
+PASS rounding reports through MoveTo keep a pop-in fall and 60 seconds idle still
+PASS clamping reports through MoveTo keep a pop-in fall and 60 seconds idle still
+PASS a stuck Linux window stays standing through Fall, Hop, Wander, Stroll and a drop
+PASS a Linux drag past five pixels uses BeginMoveDrag, survives lost capture, follows reports, ends when quiet and resumes if moved again
+PASS her own niri drop reports do not resume an interactive drag
+PASS hops across the screen start her perched arrival facing the middle. Her landing hip and saved spot stay put both ways.
+PASS sitting she faces the middle of her screen: right on its left half and left on its right half, without leaving her spot, on a second monitor left or right of the main one and on each of this desktop's own screens, and saving her spot sitting or lying so she comes back with her hip where it was; a walk turns her toward where she goes, keeps her body on the window, and starts and ends with her hip in place; floating she faces the middle too, turns without moving, and comes back where she floated
+LIMIT facing the middle on a real second monitor: this desktop has 1 screen, so a second one was checked with made-up monitors
+PASS size: changing her size keeps her sitting on the same spot
+PASS petting: rubbing the cursor back and forth over her makes her smile and say a short line, not too easily and not again for 20 s
+PASS Head pats saves Off and ignores strokes; On brings back her pat reaction
+PASS pat lines: 27 lines, each said once a round in a fresh order and never twice in a row, and brain-made ones follow her safety lines and drop repeats, links and cursor talk
+PASS her own lines: her pat lines, check-ins, pop-ins, cheers, nudges and their labels follow their language through Said, English is byte for byte as it was, her brain translates them in batches into lines-<language>.txt, and a pat comes out in Spanish under a Spanish label
+PASS her grudge: a fast fling counts as a throw, a soft first one gets no line, the second in 120 s a warning and the third her sulk, throws further apart don't add up, and a slow, late or Shift let-go isn't a throw
+PASS her sulk: she turns down a head pat in her first 20 s, a pat after that or a plain sorry makes up with her, five minutes alone ends it, and on her feet she turns her back on their cursor
+PASS her settings, memory, email, tips and tray in their language: her Mainframe's 950 words ship for all 80 of her languages, German draws her settings, Nothing matches., Email address and Which email? in German with numbers in place, a tip's body translates when it's drawn, the tray's hide row follows German, and English is untouched
+PASS right-click menu: Move > Dance to music sits before Dance and switches it, Help has Report a problem first, then Copy error details, Help page, Join the Discord and Check for updates, and Size lists Windows' five sizes
+PASS Check in on me settings: on by default at Pop-ins Sometimes, Often waits 3 to 8 minutes and Rarely 20 to 40, and turning it off sticks
+PASS quiet: Quiet stops her pop-ins, check-ins, cheers, jokes and glances until it's turned off, and she says so both times
+PASS bubble: Settings > Bubble keeps her replies up half as long on Quick and twice as long on Long, like Windows
+PASS volume: Settings > Volume sets her voice from 10% to 150% and has no Mute step, like Windows; Mainframe > VOICE > OFF is her mute
+PASS voice style: Settings > Voice style sets her pitch, speed, robot and glitch like Windows, her ElevenLabs replies get them, and at Normal and Off her voice is untouched
+PASS voice layers: Settings > Voice style > Layers turns on two copies of her under her, like Windows, with Layer 1 and Layer 2's pitch and delay in their own menus; delays of 100 and 200 ms land sample for sample and ring out 200 ms past her; +5 x1.335 at -8.0 dB, -7 x0.667 at -8.0 dB; +1.5 x1.090 at -8.0 dB, -2.5 x0.865 at -8.0 dB; a 1.8x full-scale stack peaks at 31000 of 32767; her ElevenLabs replies get them and come back 25 ms longer for their tails; off out of the box and in settings from before them, and off her voice is byte for byte as it was; the layers save and load as set
+PASS local voice: Settings > Voice > Provider picks ElevenLabs, a local server or Off, apart from Use ElevenLabs and Speak replies; settings from before it stay ElevenLabs, a trip through 0.7.6 or 0.7.7 keeps them in cross-new.json, and the local server's address, model, voice and format save and load; an unset address means Kokoro's usual localhost:8880; she asks POST /v1/audio/speech with no key, reads its 16-bit, float, stereo, streamed WAV or raw pcm into the 16-bit mono her style and speakers take, and says plainly when it sends words, MP3, nothing, HTTP 404 or 500, takes too long or is down
+PASS brain server: Brain > Use my own server takes llama-server, LM Studio, vLLM or TGI's address as typed, lists its /v1/models without embedders, guard, whisper or tts models, reads a per-minute 413 as too big rather than no credits, chats through /v1/chat/completions with the model picked, and Download a model takes Ollama names and Hugging Face GGUFs as hf.co/user/repo:quant or their huggingface.co links; a provider key reaches its models and chats, while a local server sends none
+PASS provider key regression: server and key are one atomic pair, concurrent chats stay on their own pair, loopback addresses with paths work, provider switches never reuse another provider's key, saved keys are 0600, plain HTTP is refused away from this PC, provider errors, streamed errors, UI errors and logs redact the key, redirects keep it, the unkeyed server message is unchanged, and OpenCode Go models and chats carry one stable session header
+PASS named providers: validated connection, failed active-edit rollback, isolated credentials and models, and late one-off cancellation
+PASS refused jobs keep stream state and unsupported streams stop before capturing a screen or taking an action
+PASS mouse and keyboard jobs: on Linux use_computer sends her brain the screenshot and the steps so far, takes one JSON step back even wrapped in words, clicks, types and presses keys through her own uinput mouse and keyboard until the brain says done or 25 steps go by, is told the red-haired girl with the speech bubble is her so she never clicks herself, and never types a card number
+PASS Linux input Mainframe keeps smoke readiness without probing the device
+PASS Linux input setup shows its command after a successful clipboard copy
+PASS Linux input setup shows its command after a silent clipboard no-op
+PASS Linux input setup shows its command with a missing, throwing or failed clipboard
+PASS Linux input setup contains a reply failure after awaiting the clipboard
+PASS Linux input setup contains readiness and ready reply failures
+PASS Linux input setup writes the boot entry and udev rule without appending, reloads the rules, loads uinput, triggers the device and waits for udev
+PASS Linux input readiness, the open Mainframe setup row and Security menu follow repairs and lost access without restarting Capri
+PASS Linux BareDesk on Wayland explains missing pointer access and suggests dragging for come here, cursor riding and a lost cursor; other desktops keep their lines
+PASS Plasma Wayland with a writable /dev/uinput leaves the Hyprland-only runner unclaimed, so use_computer reaches her uinput hands, and a native refusal names Hyprland's helper as its own requirement instead of telling every desktop to reopen Capri in a Hyprland session
+PASS Plasma Wayland without a writable /dev/uinput keeps a native refusal to Hyprland's own requirement instead of promising her uinput hands
+PASS start at login: off until ticked, then an autostart entry on Linux that starts this copy, or a LaunchAgent on Mac that opens her app by its id wherever it's kept; inside an AppImage it starts the AppImage, not the temporary mount, and an AppImage variable inherited from another program doesn't redirect it; left alone when unchanged, gone again when unticked
+PASS glitch in at startup: ticked by default; unticked, she starts back on the spot she sat on, with no glitch or sound, like Windows
+PASS always on top: on by default; off, she and her bubble, typing box and pill are ordinary windows, and a pop-in brings her to the front until a click, like Windows
+PASS Night City cheer: she cheers once when Cyberpunk 2077 starts or a Night City song comes on, not while she's busy, and not again for two hours
+PASS lag joke: she jokes once the CPU has been over 90% busy for about a minute while she's free, and not again for half an hour; this computer's CPU time reads
+PASS music: on Linux any player over D-Bus that's playing something with a title or an artist counts, browsers, VLC and mpv too, but not one with nothing named, and gdbus asks when dbus-send is missing; Mac asks Spotify and Music only when they're already running
+PASS Night City songs: Linux reads every playing player's title, browser tabs too, Mac asks Spotify and Music only when they're open, and a running Cyberpunk 2077 is found
+PASS hands: she opens apps (.app folders, .desktop files) and sites, each one in "open spotify and then youtube.com", skips and plays Spotify tracks, reads what's playing, turns or sets the volume and reads the mute state on Mac and Linux, closes, minimizes and switches to apps (System Events on Mac, wmctrl on Linux, which says when it's missing), and shuts down, restarts, sleeps, locks and signs out, with cancel stopping a wait; a screenshot, the task manager and show desktop use their own tools, her other Mac shortcuts are key presses, and on Linux the rest say they're Windows-only
+PASS whole words: an app opens only when its name has the whole word they said, so "open minecraft" never opens Minecraftle, and "Kate text editor" still opens Kate
+PASS Minecraft opens an installed launcher, keeps a real Minecraft app first, finds Java game windows and plays an open game without launching music or another app
+PASS cross setting quiet reads and changes its menu's value through the shared setter
+PASS cross setting check_ins reads and changes its menu's value through the shared setter
+PASS cross setting wander reads and changes its menu's value through the shared setter
+PASS cross setting dance_to_music reads and changes its menu's value through the shared setter
+PASS cross setting always_on_top reads and changes its menu's value through the shared setter
+PASS cross setting typing_sound reads and changes its menu's value through the shared setter
+PASS cross setting glitch_in reads and changes its menu's value through the shared setter
+PASS cross setting watch_my_screen reads and changes its menu's value through the shared setter
+PASS cross setting startup reads and changes its menu's value through the shared setter
+PASS cross setting discord_presence reads and changes its menu's value through the shared setter
+PASS cross setting voice_layers reads and changes its menu's value through the shared setter
+PASS cross setting size uses its menu steps, clamps, saves and reads back
+PASS cross setting wander uses its menu steps, clamps, saves and reads back
+PASS cross setting pop_ins uses its menu steps, clamps, saves and reads back
+PASS cross setting music_app uses its menu steps, clamps, saves and reads back
+PASS cross setting sleep uses its menu steps, clamps, saves and reads back
+PASS cross setting volume uses its menu steps, clamps, saves and reads back
+PASS cross setting voice_speed uses its menu steps, clamps, saves and reads back
+PASS cross setting replies uses its menu steps, clamps, saves and reads back
+PASS cross setting bubble uses its menu steps, clamps, saves and reads back
+PASS cross setting glance_gap uses its menu steps, clamps, saves and reads back
+PASS cross setting voice_pitch uses its menu steps, clamps, saves and reads back
+PASS cross setting voice_robot uses its menu steps, clamps, saves and reads back
+PASS cross setting voice_glitch uses its menu steps, clamps, saves and reads back
+PASS cross setting sounds uses its menu steps, clamps, saves and reads back
+PASS cross setting language uses its menu steps, clamps, saves and reads back
+PASS cross setting typing_sound uses its menu steps, clamps, saves and reads back
+PASS cross sizes: Windows' ten steps from Tiny to Giant in her menu, Mainframe and settings tool, and a size saved under the old six keeps its pixels and its name
+PASS cross setting layer_1_pitch matches every layer menu step, clamps, saves and reads back
+PASS cross setting layer_1_delay matches every layer menu step, clamps, saves and reads back
+PASS cross setting layer_2_pitch matches every layer menu step, clamps, saves and reads back
+PASS cross setting layer_2_delay matches every layer menu step, clamps, saves and reads back
+PASS cross preview waits for its reply, runs with the typing box open and keeps its provider and voice; unsupported settings are removed by the kit and explain why
+PASS self quit waits for its own finished reply and drops cancelled or replaced replies
+PASS self speech stops fake playback and keeps the saved voice enabled
+PASS self updates report newer, same and older releases; hints cannot install; a clear ask opens the menu page after the reply
+PASS self settings edit_check_in_lines opens the existing editor on Mac and Linux
+PASS self quit survives held news and fallback replies, shows its line and waits for it to finish
+PASS self jobs report no job, report a running task, apply ordered corrections and stop before another action
+PASS self jobs survive ordinary chat for status and change, and a plain stop ends them
+PASS self jobs stop through ComputerJobs and admit a replacement after the old job unwinds
+PASS self terminal jobs read a fake receipt, request an owned stop, refuse command rewriting and stop reporting ended jobs
+PASS self tool and settings missing lists agree on Mac and Linux
+PASS Security menu: Settings > Security starts on Trusted; Lockdown, Guarded, Trusted and Blackwall tick the toggles under them (the five Mac and Linux have, Keep personal details out of her memories, Use tools your mods added and Run terminal commands when she has them, each with its plain line), a toggle click makes it Custom and is saved for next time, ticking it again is Trusted, and settings from before it, or unreadable ones, get Trusted; a save from before Keep personal details out of her memories gets it off for Blackwall's ten and on otherwise, and only turning it the other way adds a 12th mark
+PASS Security gates: with each of the five toggles off she holds the call and asks ("Open spotify? Say yes and I will.", "Lock your PC? Say yes and I will."), nothing runs until a yes, a yes runs it once through her own hands, a no leaves it alone and a new message drops it; two held calls are one question and one yes; in text chat her question goes out word for word and the next message's yes does it; mouse and keyboard jobs, which this test's computer has no hands for, never ask; and her brain is told to still call a tool that's off and let her ask
+PASS terminal Security: Lockdown, Guarded and Trusted ask before each command, a yes runs it once, only enabling its own saved permission or Blackwall skips confirmation, and old settings inherit their preset's default
+PASS Claude plan on Mac and Linux: private child environment, safe flags, checked proposals, images, sign-in and limit messages, offline and No AI, cleanup, provider sheet and model selection.
+PASS check-ins without an idle clock: where the desktop can't say how long since any input, like KDE on Wayland, she checks in by the clock, rests while logind says the session is locked or idle, and starts each wait again after an unlock
+PASS Mac focus uses the ten second runner, reports permission prompt timeouts and retries refused typed jobs after 180 seconds
+PASS Mac input events, Unicode, command keys, cancellation release, display scaling and Accessibility refresh
+PASS Mac job input guards, shortcut maps, Esc filter and platform capability gaps through fakes
+PASS Mac UTF-16 imports, explicit click points, pixel scroll, fn flag and safe focus handoff through fakes
+PASS Mac permission probes and tool lists do not open Settings or request Screen Recording
+PASS Mac Screen Recording opens its pane once after the first request and outside the capture lock
+PASS Mac allowed screen captures and later permission probes keep Settings closed
+PASS Mac captures reject missing or revoked Screen Recording before wallpaper can reach the brain
+PASS Mac job catalogs require screen and input access, recover when allowed and keep Linux capture unchanged
+PASS Mac permission guidance stays complete on repeat calls, Settings opens once per pane and Screen Recording is requested once
+PASS Mac tool descriptions match primary-display looks and jobs in the front app; Linux keeps its display selector and launcher wording
+PASS Mac pointer and control frame use native click-through and the pointer tip stays on its point at 1x, 2x and 3x
+PASS Mac 1x, 2x and 3x captures map a 1280-wide image and window crops to points, including the display at (-1920, 0)
+PASS Mac job capture checks Screen Recording before and after the fake screencapture command
+PASS Mac listens for four key and button events, stops on owner presses and allows Capri's own input
+PASS Mac nudges during inference, before a click, at completion and between game turns keep the job running on its target
+PASS Mac typing and key presses never settle or post pointer moves during owner movement
+PASS Mac mouse presses, scrolls and drags settle first and keep their points through owner movement during holds
+PASS Mac settling ignores offsets up to half a point and restores larger offsets on either axis
+PASS Linux keeps all three pointer displacement stops before input, at completion and between game turns
+PASS Mac declared game window transitions accept epoch zero without replaying input; Linux still requires its focus event
+PASS Mac runner rejects duplicate inputs, old frame IDs, moved windows and answers arriving after cancellation through fakes
+PASS Mac clicks, drags and chords release pressed input when a fake step throws
+PASS seven cross tools reach both catalogs and validate arguments; Windows tools and unavailable terminals stay refused
+PASS Mac terminal job requests use the existing executor and leave Linux system tools unavailable
+PASS Mac local URLs require the exact request, honor cancellation and check the open command reply
+PASS Linux keeps all five native routes and its existing local browser launch
+PASS Linux status reads CPU use over half a second from /proc/stat like top, keeps load, memory and disk, and adds the laptop's battery in her Windows words, none on a desktop or for a mouse; this PC: Observed as current user. CPU busy over half a second: 3%. One-minute CPU load average (not CPU percent): 1.64. Logical CPUs: 4. Battery 44%, on battery.
+PASS Linux internet check answers in her Windows words, counts only hardware Ethernet and Wi-Fi links from /sys/class/net, says it couldn't check when that folder can't be read, never asks first, and stays missing on Mac; the checks never ping out; this PC's links: none
+PASS own brain downloads: Mac arm64 and x64 and Linux x64 and arm64 each pick their pinned llama.cpp b11669 tar.gz with a SHA-256 and size (Linux x64 takes the CPU build), and anything else gets none
+PASS own brain unpack: a tiny generated tar.gz unpacks flat into her data folder, llama-server and its libraries get the executable bit while plain files don't, and the unpacked server starts
+PASS own brain setup: with no Ollama reachable Set up her brain downloads her own llama.cpp engine and model, with Ollama running it keeps pulling through Ollama, and a computer with no engine download falls back to Ollama
+PASS settings menu: wander, dance, language, reply length, chat memory and the brain picker change her and show which is picked, picking another model keeps the chat, and with Ollama open but empty Brain offers to download gemma4:e4b
+PASS a stuck NVIDIA model with handed files stays on the model they picked, like Windows
+PASS cloud brain: Brain offers a free NVIDIA key or any API key in a hidden box, explains one that isn't a key, lists a key's models to pick from with Nemotron Super and Nemotron's reasoning model marked recommended, and Forget goes back to Ollama
+PASS updates: a newer GitHub release puts Get Capri X in her right-click menu and she says so once; older releases, drafts, odd tags and other sites don't
+PASS check my screen: the right screenshot tool for Mac, X11, KDE, GNOME or wlroots desktops, shrunk to a 1280-wide JPEG for her brain, and a plain answer when no tool works
+PASS KDE screenshots use Spectacle for the whole desktop, quiet watches use it too, and failed looks, folder jobs and system monitors give KDE advice
+PASS Discord status: Settings > Show on Discord turns it off and on, she says what she's doing in plain words, and she finds Discord's socket in its temp folder
+PASS Discord status uses Windows' words and order: Using the computer, Streaming and Playing a game on her jobs, Multiplying with clones, Voice chatting on TALK, Gaming with a game open, then the rest
+PASS Help > Copy error details: her version, the system, her brain and voice, then her error log
+PASS Help > Copy error details hides a key an older Capri left in errors.txt
+PASS nickname: Settings > What should she call you? asks in her typing box, saves a cleaned-up name she says back, rude ones too since it's their call, and choom goes back to choom
+PASS notes: remember and forget save to me.md here too, and Open her notes makes the file
+PASS getting to know you: Settings > Get to know me asks what to call them, their pronouns and what they're into in her typing box, writes them to me.md and calls them by their name; skip, stop and asking again work, and something for her to do ends it and is heard as usual
+PASS partial notes: she explains that only some answers were saved when a private answer was rejected, including when the meeting is stopped
+PASS partial notes with full notes: she reports both the privacy rejection and the save failure without claiming every answer was saved
+PASS privacy boundary: an address, a card number, an email label and an email value stay out of her notes, and a plain name still goes in
+PASS Keep personal details out of her memories: on, a "Favourite card game" label is kept and a card number isn't, and a cafe's street address stays out of her notes; off, an email in Get to know me and an address she saw are kept, her notes still keep a card number out, and turning it back on leaves the address out of what she saw
+PASS remember our chats: on by default here too, a chat line goes in today's transcript, "remember when" finds it, talking about it again digs it up unasked unless it's already in her chat, small talk digs up nothing, off writes nothing, and Open her memories makes memories.md
+PASS memory labels: her notes, screen sightings, memories and old chats reach her brain as data blocks that say they are data, a note cannot forge another block, a legacy sighting with an address is redacted, and her pronouns directive stays outside the block
+PASS recall cache: days beyond the cap go oldest first, a day whose file is gone leaves the cache, and the shared word set stays bounded
+PASS her own sprite: her glance and check-my-screen prompts say the red-haired anime girl with the speech bubble is her, not part of their screen, and her glances go in the transcript but never into memories.md, while a look they asked for still does
+PASS her tree eyes on mac: she reads the window in front through Accessibility only when Capri already has that permission, never asks for it, keeps password boxes empty and typed text hidden while discreet, and an unreadable window falls back to the screenshot
+PASS her tree eyes on linux: a look reads the window in front from AT-SPI as names and text beside the screenshot, password boxes stay empty, a never-watch window or an empty read gives nothing, and a slow or missing accessibility bus never holds up her look
+PASS her personality: her default in code with her safety lines right after it and her reply rules last; personality.md takes her default's place with her safety lines still after it, a line against them is skipped, and Reset puts her back
+PASS typing sound: a text-only reply plays soft typing ticks, Settings > Sounds > Typing sound turns them off
+PASS no brain: she says to install Ollama and pull a model
+PASS her own moves without a brain: "dance for me" and "stop dancing" work with no brain set up, like her nap and "teleport here"
+PASS Linux gaps: asking for clones or chaos mode, or to get rid of clones, gets "Clones and chaos mode are Windows-only for now." straight away, with or without a brain, and her hands' prompts call this computer their PC, not a Windows PC
+PASS hologram on and off explain Windows-only immediately with or without a brain, and the tool stays Windows-only
+PASS mini games on Mac and Linux give the Windows-only line without Spotify, with or without a brain or uinput, while Chess by an artist stays music and online chess opens a site
+PASS hover pill: black cut-corner plates with a pink-to-cyan neon edge, TYPE and TALK and a segmented wave like Windows, the mic level and a red MUTED drawn the same, crisp at 100%, 150% and 200% with the same size and hit areas, and a glitch only when it shows
+PASS chat: the typing box sends a line to her brain, the reply types out in a bubble above her head
+PASS measured multiline reply layout: 40 row, reveal and panel invariants
+PASS bubble lines: Chinese, Japanese and Korean take two columns and wrap without spaces, never starting a line with closing punctuation, a long link breaks across lines without losing letters, Arabic, Urdu, Persian and Hebrew lines read right to left, Thai, Lao and Burmese break between letters, never before a vowel or tone mark, after a vowel written first or inside a Burmese syllable, and a virama or Khmer coeng keeps its letters together
+PASS closing her bubble, pill or typing box from the desktop (Alt+F4 or a window list) hides it instead of closing it for good: the bubble goes like a click on it, all three come back the next time she needs them, and quitting or Capri's own close still close them
+PASS Shift + drop: she sits right where she's let go, and her menu says Stand up
+PASS sitting: dropped over a window, she lands on its top edge and glitches into her seat
+PASS following: when the window moves, she moves with it and stays seated
+PASS covered: a window over her seat makes her stand up after 1.0 s
+PASS asleep sitting up: left alone on a window she dozes off where she sits, rides along asleep when it moves, blinks awake still sitting, and sleeps on standing once it's covered
+PASS sleep: standing, she dozes off after Fall asleep after without the mouse or keyboard (2 min here), shows Asleep on Discord, wakes with her boot glitch when they're back, and Never keeps her up
+PASS nap on demand: "go to sleep" waits for her line, then she sleeps through the mouse and keyboard, Asleep on Discord, until a click, her menu's Wake up, "wake up" or talking to her
+PASS she moves herself: teleport, sit, stand, hang, hide, show and named animations work; her Mainframe opens and moves to another screen when there is one
+PASS window gone: when her window hides, she stands up after 0.3 s
+PASS walking: she gets up, walks along her window with her feet on it, and sits back down 321 px away
+PASS teleporting: wander glitches her out and back in 143 px along her window instead of walking
+PASS hopping: wander glitches her out and back in on the bottom of the screen
+PASS dancing: she dances in her seat while music plays
+PASS hiding her while she's held lets go of her, since her window can't report the release once it's gone
+PASS glitch out: Hide her plays her glitch-out and its sound for 0.9 s, then her window goes
+PASS hidden: Quiet from the tray while she's hidden puts up no bubble with nobody under it, and she's still free to pop in
+PASS show: Show her glitches her back in with its sound and she drops onto a seat
+PASS voice key: VOICE asks for the key in a hidden box, explains and drops a rejected key, keeps a good one in a private file and picks their own voice first
+PASS voice: replies and her own lines, like a pat line, are spoken through ElevenLabs and type out at the voice's pace, a line shown without her voice types with sound unless Typing mode is Off, Use ElevenLabs off keeps her quiet with the pat line typed at once, and Remove key deletes the file
+PASS pop-ins: with Check in on me on she glitches in to say hi even when hidden, then hides again
+PASS a quick click while she's popped in from hiding keeps her out
+PASS pop-ins with Stay put: she says hi from where she is instead of moving
+PASS pop-ins while she's out: she glitches over to a new spot at the top of the screen, says hi and stays out, and her 2-hour wait to ask for attention keeps counting
+PASS attention: she asks for attention, sulks and waits twice as long when ignored, only sulks out loud when someone's at the computer, and picking her up gets a happy line and the usual 2 hours
+PASS watch my screen: she glances, comments on what she sees, skips a screen that hasn't changed and a line she already said, and says once when this desktop can't take quiet screenshots
+PASS quiet glance: a glance still out when Quiet goes on is dropped, like Windows
+PASS Linux TALK: she waits for name listening to release the mic, hears quiet speech with gaps, stops at silence, starts her 15 seconds at the first audio and says she was still waiting when nobody answered the mic prompt, drops a cancelled turn, submits once and shows a waiting line after the reply
+PASS Mainframe opens from her tool and a direct request, her tool opens her Mods page for mods and plug-ins, and her help knows plug-ins; Close keeps the pet running and closes the Mac and Linux window
+PASS hearing: the line under VOICE says ready, starting, working, her ears aren't installed, a mic failure with its reason, no words came back, a quiet mic down to sound under 0.0005, and no sound reached the mic test, with Windows' exact words; the tap she runs reads a stand-in parec's frames end to end on Linux, choosing parec there and capri-mic on a Mac, keeping Windows' 0.0005 and 0.006 thresholds; Test mic runs for ten seconds with Stop, which restores the line the test started from instead of reporting it, Type instead opens her type box and Open ears folder points at her ears, every state recovers, and none is ever said out loud; hearing-quiet-100.png and hearing-no-ears-100.png
+PASS plain errors: shared RAM and storage lines reach Mac and Linux, use their trash name, and Mainframe shows the short line
+PASS Mainframe title bar: Mods sits beside Settings at 234 like Windows and toggles her Mods page, where Settings turns into Back; it waits off Settings' page, Mods and Settings swap cleanly, and her version sits right-aligned beside Support in the CAPRI band
+PASS mods settings: import, on, off, reload and remove share Windows' names, spellings, sounds-like and hearing-log behavior
+PASS a mod or plug-in file dropped on her is offered for import in her bubble, even on Blackwall and without a brain; their yes runs Mods > Import mod with its own box, their no leaves it alone, and a mod dropped with other files goes the usual file way
+PASS mods colors: an art pixel changes with the shared mapping, alpha and accents stay, one set is on, and off, reset and reload work
+PASS mods accessories: an accessory draws over the outfit under it or her own art, keeps the outfit on, and off and remove take it away
+PASS mods stacking: a whole skin stacked over another adds only what it changes from her own art, so the outfit under it shows everywhere else, like on Windows
+PASS mods frames: a skin strip with half her frames and a speed of its own re-frames her idle to 30 at 12 fps, and removing it brings back 60 at 24
+PASS animations: her editor lists her strips, fits, loads her own frames, keeps her mouth shapes fixed, and a frame and speed changed there are worn as a skin and taken off again
+PASS animations edit in: Edit frame in and Edit strip in write a PNG, ask which app opens it, take each save back, and leave a half-saved file alone
+PASS mods skins: import swaps art, missing strips keep hers, off and removal restore it, reload and colors work, and invalid sizes and paths are refused
+PASS mods old skins: a 3840 x 384 idle.png keeps its 16 cells at 8 fps through a reload, and off brings her new stand back
+PASS moves: a skin's moves load from skin.json, her animate tool lists them for every brain, and "do the test wave" asks for one while a bare name stays chat, like on Windows
+PASS moves: a skin's move plays frame by frame at its speed, a play-once move goes back to her idle and a looping one goes on until stop, like on Windows
+PASS moves: a code mod's Animate(name) plays a skin's move, and an unknown name gets a plain answer, like on Windows
+PASS moves: removing the skin takes its moves away, and bad move names, her own names, missing or outside strips, a speed over 60 and a stray strip are refused with the reason, like on Windows
+PASS moves: her New move window makes a move from a folder of frames in name order with its speed and loop, refuses her own names and wrong-sized frames, and her editor packs it into a skin she plays it from, like on Windows
+PASS legacy stand: off by default, 0.8.5's strip byte for byte in the app, and its tip is exactly his line
+PASS legacy stand: its switch and her tool swap her live to 16 cells at 8 fps with her 0.8.5 strip, blink and mouth and back to 60 at 24 fps, and it saves
+PASS legacy stand: colour mods work on it, either way round, and a skin's own idle wins over it, old cells or new
+PASS mods code: a mod's own names like Font, Image, Graphics, Art() or settings.Window aren't taken for Windows-only parts, and it runs
+PASS mods code: a code mod nested 60,000 deep is refused at once with a plain reason, imported or dropped into her mods folder, instead of overflowing her stack
+PASS mods code: a deep code mod hidden behind a lone CR, a Unicode line break, a string a line break ends, an #region or #if line, or a $ string is refused before asking
+PASS mods code: a file that isn't a mod and a mod using a Windows-only part are refused without asking, and a hook it didn't ask for stops it
+PASS mods code: a code mod compiles with Roslyn, the approve box gets its permissions, and it starts with the API version and only those
+PASS mods code: Sending takes or changes what they say, Replying, Replied and Speaking work, notes and context reach her prompt after her rules, and menu items run from a Mods menu
+PASS mods code: timers run, Settings.Changed hears her size, brain tools run, ToolUsing stops a tool, the store saves, a WAV plays, and a hotkey answers false here while a bad one is refused
+PASS mods code: mod tools have their own SECURITY toggle, off on Lockdown and Guarded, a held one waits for their own yes, and a mod's Chat.Send never answers it
+PASS mods code: mods message each other, and // requires: refuses a newer API or a missing mod
+PASS mods code: off stops a code mod and on starts it again without asking, removing takes everything it added, and one dropped into the folder waits for their OK
+PASS companions: a pack's personality replaces hers with its notes and override lines dropped, and an AI line, a line saying its maker wrote it, her safety lines and her machinery always follow it
+PASS companions: a pack's names wake her, and its greetings, hello clip, free voice, ElevenLabs voice and art replace Capri's, with no skins or colours over its art, and a pack voice their key can't use hands over to their own
+PASS companions: one is on at a time, off brings Capri back exactly as she was, and the one that's on lasts a reload
+PASS companions: packs with no personality, a program, a folder, art the wrong size, a bad name, voice or greetings, a link in a greeting, a bad or stereo clip, or only override lines are refused and leave nothing behind
+PASS companions: every word on her rude list is caught as it is, in capitals, with an s, spaced out, dotted, dashed, underscored, stretched, in numbers or starred, a swear still is with invisible, struck-through or wide letters, and ordinary words like Scunthorpe, Dickens, Sussex, Matsushita and shiitake aren't
+PASS companions: a pack whose name, a wake name or a greeting swears, uses a slur or says anything sexual, even as sh1t, f u c k or fuuuuck, is refused on import and as an update and leaves nothing behind, one already in the mods folder doesn't load, and one named Dickens that greets you from Scunthorpe still reads
+PASS companions: removing a pack takes its files and brings Capri back
+PASS plug-ins: her JSON reads and writes back the same, a package runner without a version is caught, and server arguments are quoted safely
+PASS plug-ins: Gmail's, iCloud's, Notion's and Linear's logos read into the outlines they draw, and Notion's black mark is drawn white
+PASS plug-ins: a Claude-style plugin folder imports as one plug-in, and her approve box names the program it starts, what its tools say they do, its skill and its fingerprint, and leaves out an online server that isn't https
+PASS plug-ins: the program it starts answers MCP, and its tools reach her brain through her one mod tool, each with what it takes
+PASS plug-ins: her tool calls run on the plug-in, plain text or JSON, numbers read as numbers, a missing field is said, a failure says it failed, and what comes back is fenced as the plug-in's, not theirs
+PASS plug-ins: tools ask first by her SECURITY presets, a tool that changes things also follows Send, post and delete, and each tool can be set to always run, ask first or stay off
+PASS plug-ins: every call goes through one gate that a check can stop, is heard, and is logged by tool and outcome without what was sent
+PASS mod floor: a plug-in whose start line downloads or unpacks code and runs it is refused, and ordinary start lines, pinned runners and docker aren't
+PASS mod floor: a plug-in's program starts without key, token and password settings or her saved keys unless it names them, and keeps the rest
+PASS mod floor: her approve box says when a plug-in hands a program a key setting from the PC or sends one to an online server, and when a plug-in or code mod reaches into her settings folder
+PASS mod floor: a plug-in call that would send one of her saved keys is stopped and logged without the key, and her keys are taken out of what she says
+PASS mod floor: once another plug-in's answer or a skill is in her turn, always-run tools that change things, code mod tools and her mouse ask first, read-only tools and a plug-in's own tools don't, and their next message starts fresh
+PASS plug-ins: its SKILL.md skills are listed with what they're for, read in full when asked, and only their own text files read beside them
+PASS plug-ins: off stops its program and takes its tools and skill away, and on brings them back without asking, its program only starting when she first uses it
+PASS plug-ins: one changed in her folder is off until they approve it again
+PASS plug-ins: a zip that escapes its folder, an unknown permission, nothing usable, only a server that isn't https and broken JSON are refused, and an .mcp.json they say no to never goes in
+PASS plug-ins: removing one takes its files, kept tools, grants, skill and program with it
+PASS plug-ins: an online server that needs a sign-in says so without opening a browser, and signing in runs only from their action, with registration, PKCE and the resource, then lists its tools from an event stream and runs one from a JSON reply on its session
+PASS plug-ins: an expired or turned-down token is refreshed with its refresh token and the call goes through, the sign-in is kept protected on Windows and only in memory on Mac and Linux, only goes to the address it was made for, and forgetting the plug-in removes it
+PASS plug-ins: a server Capri runs inside herself lists its tools and runs them through the same gate as any other, and its approve box says it uses her own tools
+PASS plug-ins: a server that breaks in an unexpected way while she lists its tools shows what went wrong on its row instead of closing her
+PASS plug-ins: moving mail asks first by Send, post and delete, always asks after she's read an email, moves on their yes and stays put on their no
+PASS plug-ins: the same mail move called twice close together, one after the other or at once, reaches the mail server once and the second call gets what the first did; their yes to it again, or the same call after a different change, still runs it, a failed call doesn't stop the next try, and reading an email twice reads it twice
+PASS plug-ins: with Email connected, a plain "Hey Capri, can you check my email?" checks their inbox with her Email plug-in on the first ask, since her notes, hands and chat say their own inbox is connected and name its mail tools; before it's connected, or with it off, they say to connect it in Mainframe > Mods > Plug-ins instead of asking which email app
+PASS plug-ins: eleven starters come in off, with the official Todoist, GitHub, Atlassian v2, monday.com and Miro endpoints, Cloudflare public documentation, Keenable public web search, and Context7 API-key setup; Email always asks before sending, and removed starters stay gone
+PASS mail: lists, searches and reads encoded, multipart and base64 messages without marking them read, and hostile html can't hang her
+PASS mail: sends a correct message with dot-stuffing, an encoded subject and reply headers, and never guesses who a reply goes to
+PASS mail: wrong passwords give a plain error, awkward passwords sign in, Test checks both servers
+PASS mail: no account asks for setup, Outlook is refused plainly, and the saved file never holds the password
+PASS mail: her phishing check flags a fake sender name, replies sent elsewhere, look-alike and foreign-letter addresses, links that hide where they go, pushy asks, risky attachments and failed sender checks, each with a plain reason
+PASS mail: a newsletter, a personal email and a real security alert pass her phishing check with nothing to say
+PASS mail: she flags an email that names a company it didn't come from and asks for your card details or password, warns about either ask on its own, and stays quiet on a friend's lost password, newsletters, a forward, a bank's warning, a password reset and a real Microsoft alert
+PASS mail: watching with IDLE she says new mail once, never old mail or mail moved back in, never marks anything read or opens links, and on her own moves only phishing she's sure of, with the Gmail line
+PASS mail: without IDLE she polls, without MOVE she copies, flags and expunges only that email with UIDPLUS, says her junk folder line, and says plainly when a server can't move it
+PASS mail: check_mail gives a verdict without marking it read, and move_mail moves just the one email it names to spam or a folder, refusing a missing uid, a missing folder or a uid that changed
+PASS mail: moving the same email twice, one after the other or at the same moment, is one real move and two successes that say where it is; one someone else moved is found by its Message-ID where it went; a uid that was never there, or an email that's nowhere it could have gone, still fails plainly
+PASS mail: when she's already moved phishing on her own, their ask to bin it says where it went, and when they move one while she's on it she doesn't move it again or say it failed; it's one move either way
+PASS plug-in sign-in: preregistered public clients use PKCE and scopes without DCR and refresh; personal tokens connect without a browser, stay protected, reject changed identities and clear on 401; forgotten pending connections cannot return
+PASS plugin catalogs: 12 pages and 48 tools, tail execution/cache/schema, repeated cursor rejection, stable server identities and persisted permissions, compact offers, discovery source approval guards and disabled-tool enforcement
+PASS mods approve box: while a code mod's box is up, her Mainframe and the directory window are both off and on/off, Remove, Import, Update mods and a card's Download all refuse, so a skin left on is still on after the answer
+PASS tool mods: a tool that reads an unlisted host or plain http, puts a slot in its host, uses an unknown value, has too many steps, a bad path, an unknown field or {text} without takes is refused with the reason
+PASS tool mods: importing asks first and names the sites it reads, no installs nothing, and yes adds smoke_word to her tools
+PASS tool mods: her mod tool runs one, its address gets the escaped text, values come by path with numbers as written, it needs its text, and .. never goes in an address
+PASS tool mods: a site that finds nothing doesn't count against a tool, and three broken answers in a row switch it off and keep it off
+PASS tool mods: a redirect is refused without counting against it, and an answer over 64 KB is refused
+PASS tool mods: turning one back on asks nothing, and an edited one is off until it's approved again
+PASS make_tool: she saves a tool off and not approved, refuses an id that's taken, and says what's wrong with a broken one
+PASS mods: a mod that was starting when she stopped is off on her next start, the Mods page says why until it's on again, and a start that finishes leaves nothing behind
+PASS mods: --no-mods starts her with every mod off without changing what's saved, and one they turn on stays on
+PASS mini-apps: a page without its header, a host written as an address, a size out of range, an unknown field, no description, no page or too many hosts is refused with the reason
+PASS mini-apps: one goes in switched off, turning it on asks and names every host its page may reach, no keeps it off, and an edited one is off until it's approved again
+PASS mini-apps: a page may reach only https on the usual port to the exact hosts it lists, plus its own data and blobs, with no eval, and those rules come before any of its own markup
+PASS mini-apps: the bridge puts its line in her bubble at most every few seconds, keeps notes under safe keys in its own file and hands them back, closes on close, breaks on an uncaught error, and drops anything else, anything broken or anything too big
+PASS make_app: she saves a mini-app as a draft in mods\drafts that's off and unapproved, refuses an id that's taken or a broken page, and turning it on asks, then moves in exactly what was shown even if the draft changes meanwhile
+LIMIT mini-apps: there's no box on this platform, so the live checks run on Windows
+PASS mods skills: Mac and Linux chat and jobs list enabled titles, read full skills by title or id, accept general skills and keep reads out of input and approvals
+PASS mods skills: a .capri-skill imports, reaches her jobs only while its game is open, and removing it takes it out
+PASS mods index: exact folder and file matches add capped plain names, authors and descriptions; mismatches, missing entries, broken and oversized indexes fall back without changing tree fingerprints
+PASS mods directory: tree.json from raw.githubusercontent.com lists the mods without the API, and a download comes from the commit it names and matches its fingerprint, and only that exact file's approve box says the Capri team reviewed it
+PASS mods directory: a broken or missing tree.json falls back to GitHub's API
+PASS mods directory: where raw.githubusercontent.com can't be reached, the list and downloads come from her worker's copy at the listed commit, without GitHub's API
+PASS mods directory: when GitHub can't be reached the last directory that loaded comes back with the real error and its age, and update checks don't count it
+PASS mods window: a refresh that fails keeps the cards on screen and says what went wrong instead of emptying the list
+PASS mods directory: a kept list says how old it is, and timeouts and the directory's own errors read plainly
+PASS mods index cards: names, by author and descriptions show; search matches author and description words together, and losing the index quietly clears its text
+PASS mods directory sort: A to Z, Downloads and Top rated order the cards like Windows, unrated last, each from page 1
+PASS mods directory View: a card's README shows its useful lines once a session, and a mod with no README, or one GitHub doesn't answer for, shows its description
+PASS mods busy: while Update mods gets a mod, that mod's card Update is off and refuses, so it downloads and updates once
+PASS mods updates: Update mods finds a newer directory copy and marks its card, the second press gets it from the kept download with the mod still off and no download counted, and then they're up to date
+PASS mods directory grid: a 744 x 782 window like Windows with three cards across and two down, 222 wide at 28 + 233 across and 140 + 284 down; search, the six kinds, the three sorts, Refresh, Close, Back and Next where Windows has them; eight mods page 1 of 2 to 2 of 2, a new sort goes back to page 1, and no match says so; mods-directory-100.png and mods-directory-150.png
+PASS Mods page: her Mainframe's Mods page has Import mod, Browse mods and Mods folder under MODS, then PLUG-INS, search and Update mods over three installed rows under INSTALLED, and her colors under COLORS, where Windows has them, and fits at 100%, 150% and 200%; mainframe-mods-page-100.png and mainframe-mods-page-150.png
+PASS plug-ins on Mac and Linux: PLUG-INS on the Mods page shows Email, Notion, Linear and Todoist as tiles, Email with an envelope and the others with their own logos, each saying Off, INSTALLED lists none of them, and nothing overlaps at 100%, 150% and 200%; mods-plugins.png
+PASS plug-ins on Mac and Linux: a tile opens that plug-in's own window, Notion's with its page and Connect and no Remove, and Connect on Email asks with her plug-in box, stays off on a no, and on a yes turns it on and asks for its setup, and Email's tile shows Gmail's logo once a Gmail account is connected; plugin-sheet-notion.png
+PASS plug-ins on Mac and Linux: more than four plug-ins page with Back and Next in the PLUG-INS band
+PASS mail on Mac and Linux: Set up Email goes Which email?, Make an app password, Paste it; Gmail and iCloud show their own logos, Gmail shows its own steps and opens its app password page, Other asks for its servers, and Outlook / Hotmail stops at its note; mail-step1.png, mail-step2.png and mail-step3.png
+PASS mail on Mac and Linux: Connect signs in with the pasted address and app password, then shows who it's connected as with Watch for new mail and Deal with phishing on her own, both off and saved apart from the password, and Forget account takes all of it away; mail-connected.png
+PASS Mods directory fits a 720p screen by shrinking, down to 75%, so Close, Back, Next and her messages stay on screen
+PASS mods directory: fake GitHub tree, previews, filters, pages, verified downloads, worker counts and ratings; code mods install on Mac and Linux too
+PASS mods window: long names, authors and descriptions fit the 3 x 2 cards with Barlow and cut corners at 100%, 150% and 200% without overlaps; Mainframe pictures include mainframe-mods.png
+PASS mods directory on Mac and Linux: a plug-in shows under Plug-ins as PLUG-IN., six filters fit, and installing one asks Turn this plug-in on? with the line saying the Capri team reviewed that exact file; a no leaves nothing and isn't counted (mainframe-mods-plugins.png)
+PASS Mainframe menus scroll: the long Language list scrolls inside its menu
+PASS Mainframe tips: Setup guide, Robot, Glitch, Layers, Sleep, Glitch in at startup, Bring here, Her personality, Music app, Change, No AI and Gaming Mode say only what this build does
+PASS Mainframe colours: Night City, Black, White and Grey change her Mainframe, her bubble, her Type box and her TYPE | TALK pill straight away and are saved, and those keep their colours on Night City
+PASS Mainframe rows: every switch, slider and picker calls the saved setter; Replies with No limit, Auto typing, scale, Thinking and Verbosity persist; Pet and tool changes show without losing drafts
+PASS her chimes: all six sets made in code, no sound files, none longer than 400 ms, none clips or starts or ends off zero, 40% is the volume curve's 12 dB down, and each set's sent and heard chimes differ (glass sent 340 ms, peak -7.5 dBFS; glass heard 340 ms, peak -7.5 dBFS; glass listening 340 ms, peak -7.5 dBFS; pulse sent 360 ms, peak -6.0 dBFS; pulse heard 360 ms, peak -6.0 dBFS; pulse listening 360 ms, peak -6.0 dBFS; air sent 360 ms, peak -8.9 dBFS; air heard 360 ms, peak -8.9 dBFS; air listening 360 ms, peak -8.9 dBFS; shard sent 360 ms, peak -7.5 dBFS; shard heard 360 ms, peak -7.5 dBFS; shard listening 360 ms, peak -7.5 dBFS; burst sent 340 ms, peak -11.4 dBFS; burst heard 340 ms, peak -11.4 dBFS; burst listening 340 ms, peak -14.0 dBFS; crush sent 360 ms, peak -6.9 dBFS; crush heard 360 ms, peak -6.9 dBFS; crush listening 360 ms, peak -6.9 dBFS)
+PASS chimes settings: new and older settings start on Glass at 40%, Chimes off in an older copy turns all three off, a newer copy keeps the chimes it saved, and the settings file round-trips the chimes beside Sounds and Typing sound
+PASS chimes output: she plays them through pacat, or pw-cat on a PipeWire desktop without pulseaudio-utils, and a computer with neither says exactly why instead of failing silently
+PASS her chimes never stack or repeat fast: the same one waits 700 ms, any two 300 ms, one still ringing drops the next, and her ears' mask covers each chime and 700 ms after; Glass at 40% plays out of the box
+PASS chimes play on their events: a typed message plays Message sent, a dropped file and a canned onboarding choice play none, a TALK line plays Heard you as it ends, Listen for Capri hearing her name on its own plays Listening, and an accepted request line plays Heard you
+PASS chimes stay out of her ears: before a chime plays she revokes the name listener's in-flight transcript, her name listening reports Speaking for the chime and 700 ms after, then comes back, so the chime is never transcribed
+PASS chimes help: it names the rows, says Heard you plays when a TALK line ends and on an accepted Listen for Capri request line, says Listening plays on a line that is just her name rather than when the mic opens, and doesn't claim her settings tool changes them or that calls behave as on Windows
+PASS SOUNDS in Mainframe: Sound set, Chime volume, Message sent, Heard you and Listening sit in the VOICE section with Windows' exact names, hints and accessible names; all three off silences and greys them, each switch works alone, volume runs 10% to 100%, and every set previews its heard chime
+PASS cross husk commands: Mac bundle binary, Linux executable, spaces, shell quotes and APPIMAGE; removal owns only her marked command
+PASS cross husk OpenCode: her plugin goes in OPENCODE_CONFIG_DIR's plugins folder, runs her exact AppImage path, and Off removes it
+PASS cross husk install/remove: exact event sets, async and bounded hooks, shared groups, raw settings and other hooks kept, original backup, encoding, idempotence and invalid-config refusal
+PASS on Mac and Linux a linked settings file stays a link through Code/Husk Mode on and off, and her backups stay beside the link, out of the dotfiles folder
+PASS on Mac and Linux a settings link into a read-only folder, like Nix's store, becomes a file only they can read, she says so, and Code/Husk Mode Off says it wasn't linked back; a link she can't write any other way stays a link
+PASS on Mac and Linux a settings folder that is a link, like GNU Stow folding ~/.claude, gets her backups in her data folder, out of the dotfiles repo
+PASS cross Husk Mainframe row: Off, Claude Code, Codex and Both; settings round trip and older-copy recovery; busy picker disabled; Advanced BRAIN layout
+PASS cross thinking: BRAIN greys what a model can't take with a reason, each model keeps its own pick and Extra JSON, older copies keep them, local brains have none, and the rows fold with Advanced Settings
+PASS cross husk acting: both source filters, prompt wake, silent throttled tools, failures, approvals and questions, Quiet, completion answer, subagent count, compacting, interrupt and session words; self-knowledge stays observational
+PASS Code/Husk Mode at startup stays quiet when her hooks were in place, and says to restart Claude Code once she had to rewrite them
+PASS cross husk bridge: local authenticated event delivery and Codex adaptation; Off stops acting and removes discovery; no running Capri exits fast with success without reading stdin
+PASS cross Music app: the default still plays on Spotify, or YouTube without Spotify
+PASS cross Music app: play X on Apple Music, Spotify, YouTube, Deezer or YouTube Music is caught and play_music takes each
+PASS cross Music app: Apple Music's job says playlist, album or artist, and finds Favourite Songs and their own playlists
+PASS cross Music app: on Linux, where Apple Music never is, she plays on Spotify, or YouTube without Spotify
+PASS cross Music app: Deezer plays in its app or on deezer.com, and YouTube Music on music.youtube.com, by opening the search, with nothing fetched
+PASS cross Music app: HABITS' picker saves, loads and shows each music app in Simple Settings, Apple Music left out on Linux
+PASS cross Music app: one step up or down moves to the next choice, passing over Apple Music on Linux
+PASS Care: Windows defaults and lines, each due time, idle resets, nights, meals, game changes, held lines, edited lines and saved Mainframe switches and times
+PASS follow-ups wait for her answer and a beat, say once, and drop on typing, speech, another answer or Off
+PASS keep awake uses fake Mac and Linux processes, falls back to ScreenSaver, spans nested work and held answers, and releases on completion, cancelled startup and quit, ignoring an old Off setting
+PASS vaults read Mac, Linux and Flatpak lists, keep unique existing vaults, move notes through the Mainframe picker, merge a chosen note and bring notes home
+PASS Mainframe panels: local voice address, model, voice and format, layer controls and every available Security choice save through their existing setters
+PASS spend sheet: today and this month's totals, each model's asks, tokens and cost, free models marked free and unpriced ones marked ?, the small jobs explanation and list prices note, Windows' own "Capri spend" window title and "SPEND >" heading, a seeded file with a broken row aggregating read-only, and the Mainframe's Spend key by her update note showing "$12.50 today · $12.50 this month"
+PASS resources panel: CPU, RAM and GPU with Capri's share, her own parts and the busiest other programs from seeded values, a Mac's honest - rows and limits note, the CPU/RAM line under her update note named CPU and RAM in use, and the Resources and Spend keys 30 and 60 below it
+PASS Points company counts active time, skips long gaps, saves each minute and stops at eight hours
+PASS Points chat and pats pay their set rates, enforce the pat cooldown and stop at their daily limits
+PASS Points board finishes, wins and jobs pay their set rates and honor each cap
+PASS Points reset daily counts at local midnight and keep partial progress and cooldowns
+PASS Points flip only the new payout, use ten flips per day and leave the mission limits alone
+PASS Points off sends zero requests for pulses, pats, board wins, replies, buys and redeems, hides rewards, keeps saved picks, and preserves 1.0 pre-seal points on virgin server sync
+PASS Mac and Linux keep the old brain when a redeemed pass cannot connect
+PASS Mac and Linux refuse malformed pass codes and empty model lists without a success cue or saved pass
+PASS Mac and Linux activate before the line and max-ready, retain native keys, save the pass and old brain in both settings files, resume quietly, show its model and minutes, and restore the old brain at expiry
+PASS Mac and Linux restore the old brain after an expired-code refusal or Points off, hide rewards and the Points sheet, keep saved picks, and reject a late pass check after off and on
+PASS Mac and Linux stop a pass when a provider replaces it, keep native keys when returning to the old provider, and let Forget stop just the pass
+PASS Mac and Linux return to the local brain or No AI with the native plan choice kept after pass expiry
+PASS a Mac or Linux pass save failure restores No AI, plan and provider picks and removes its native code
+PASS points sheet on Mac and Linux: the Points key 90 below her update note with her balance, Max ready and title, the gold frame on her Mainframe, MAX, DAILY, ONE-TIME and REWARDS tabs with nothing crowded or cut, passes locked until affordable, the four missions here without board games, Double or Nothing saving both ways, follows and reachable milestones, and a look that asks first, buys, equips and shows on her Mainframe
+PASS Shard in her Mainframe: SHARD's Export shard saves her whole, Import shard asks first and a no changes nothing, a yes backs her up, then puts the shard's personality, name and pitch on her at once, and importing that backup puts her and her mods back; her help and tips know both keys, that her backups are for this computer only, and that going back keeps what a shard added to her lists
+PASS her memory page: HER MEMORY lists about, chat, game and chat-log rows, searches them, edits then undoes a note through its own keys, adds one, opens a chat day with Back and a Forget this day that needs a second click, and fits without overlap; mainframe-memory-1.png and mainframe-memory-day.png
+PASS No AI in Change her brain: no brain and no request at all, keys and tier preserved, working provider or selecting a brain turns No AI off, and turning it on stops a download in flight
+PASS Mainframe connections: local download and refresh, NVIDIA, Gemini and free OpenRouter, paid keys, tier switching, ElevenLabs keys and voices, her own brain server and any OpenAI-compatible provider address with a key use loopback fakes
+PASS one click on Mainframe turns her brain off and another brings it back without changing her voice
+PASS Mainframe BRAIN card and Change her brain sheet: compact card with derived capability label and Change button, single sheet with provider list, inline Free/Paid toggle on Google AI Studio and OpenRouter, No AI, 100%/150%/200% fit, Steered keyboard navigation, and short page glide
+PASS Mainframe pictures: main, Simple Settings and Advanced Settings saved at 100%
+PASS Mainframe focus mark: its box is the OFF and ON pair's box, both bottom corners are cut, and its outer diagonals meet the plates at 100%, 125%, 150% and 200%; square and top cut corners match too, and the cyan line is kept only without the white mark
+PASS Mainframe mark pictures: seven kinds and an unmarked switch page saved at 100%. Saved pixels show white on all four sides, none around the unmarked switch, and no old cyan focus line.
+PASS Mainframe page keys: S opens Settings, H goes back to her main page and A switches Simple and Advanced Settings; each lands on the page's first option with its mark, and none fires while a text box has the keyboard or with Ctrl held
+PASS Mainframe Tab and Shift+Tab: Tab jumps to the first option of the next section and Shift+Tab to the one before, BRAIN, VOICE, CAPRI on her main page and YOU, VOICE, MOVES and on through both columns of Settings, wrapping at either end
+PASS Mainframe arrow keys: Up and Down move through a section's options with the mark on each, Up from VOICE's first goes to BRAIN's last and Down comes back, the BRAIN and VOICE rows are passed without being picked, the last option wraps to her title bar and back, and Left and Right move along a row of buttons
+PASS Mainframe Enter: it turns a switch on and off, and opens a dropdown; in the open dropdown Up and Down pick, Enter chooses and Esc closes just the dropdown, leaving Settings open
+PASS Mainframe held Enter: two key-downs flip a switch once and press a counted button once; key-up and the deactivation reset each allow a new press, and another key's release does not end the hold
+PASS Mainframe held Enter in a dropdown: opening it does not choose a row while Enter stays down; after key-up a new Enter chooses once and its repeat does not reopen the dropdown
+PASS Mainframe text entry: a several-line text box receives both Enter key-downs with no key-up between
+PASS Mainframe held Esc: two key-downs close only an open dropdown and stay in Settings, or leave Settings once and keep the Mainframe open; key-up and the deactivation reset each allow a new press
+PASS Mainframe slider keys: Left and Right move a slider a step each way and save, and Up and Down move on to the next option
+PASS Mods held Enter: two key-downs on the Mods page's Remove button delete one of its two made-up installed mods and leave the other file and row
+PASS Mainframe Esc: M opens her Mods page on Import mod, where Tab jumps between MODS, INSTALLED and COLORS and Esc goes back to her main page on Mods; in Settings Esc goes back to her main page, a text box included, and from her main page it closes the Mainframe
+PASS Mainframe search on Mac and Linux: Ctrl + F opens Settings in the search box, "volume" lists Volume · VOICE first and Enter lands on it with her cyan outline, brain terms find Change · BRAIN, a nonsense word lists nothing, Esc clears the box, and the box and its rows fit
+PASS Lite mode's brain rest: a brain busy with a reply or a load is asked again on later ticks, up to 12 tries, stops once it's free, and a brain that never frees leaves Why slow? saying it's still winding down
+PASS Lite features: preview, stale changes, quiet PNG across settings copies, fixed frame and explicit restore without queued Watch
+PASS why slow words: from faked signs she names Lite mode first, her brain on the processor or resting, few threads, little free RAM, a busy processor and Watch my screen, each with a fix, says nothing when nothing's wrong, and can't read on a Mac yet; on this PC she read 4 threads, 8.2 GB of 15 GB RAM free and CPU 6%
+PASS her help on Mac and Linux explains Lite mode and Why slow? without Windows-only claims
+PASS Lite mode and Why slow? on Mac and Linux: the switch saves both copies, turns off Watch my screen without automatically resuming it, an Every interval does not wake it while Lite mode is on, answers lite mode, slow, lag and laggy in search, and the Why slow? key says what it found: From a check of your PC just now: Nothing on your PC is slowing me down right now. My brain is in the cloud, so slow replies come from the service being busy. Picking another model under BRAIN can help. Lite mode is off.
+PASS mini player: one-second playing polls, three-second hidden and paused polls, no off polls, follows Capri on either side within the work area; songs, buttons, settings and pictures at 100%, 150% and 200%
+PASS mini player sources: closed apps are never asked; Mac running guards, Spotify milliseconds, Music decimal seconds, exact Mac and D-Bus commands, absent Linux players and one Automation notice
+PASS a system quit with her Mainframe and a sheet open closes every window and ends her
+smoke gate: 717 PASS lines, at least 0 required

@@ -1,0 +1,26 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+/workspace/capri-desktop/cross/Pet.Mainframe.cs(310,29): warning CS0108: 'Pet.FrameSize(int)' hides inherited member 'TopLevel.FrameSize'. Use the new keyword if hiding was intended. [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/app/RemoteCrypto.cs(20,33): warning SYSLIB0023: 'RNGCryptoServiceProvider' is obsolete: 'RNGCryptoServiceProvider is obsolete. To generate a random number, use one of the RandomNumberGenerator static methods instead.' (https://aka.ms/dotnet-warnings/SYSLIB0023) [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/cross/FirstRun.cs(85,24): warning CS0108: 'FirstRunCard.Zoomed()' hides inherited member 'MainframeWindow.Zoomed'. Use the new keyword if hiding was intended. [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/cross/MainframeTheme.cs(390,23): warning CS0108: 'NeonSwitch.Checked' hides inherited member 'ToggleButton.Checked'. Use the new keyword if hiding was intended. [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/cross/MainframeMemory.cs(105,31): warning CS0108: 'MemorySheet.Name(Control)' hides inherited member 'StyledElement.Name'. Use the new keyword if hiding was intended. [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/cross/Talk.cs(666,54): warning CS0162: Unreachable code detected [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/app/RemoteCrypto.cs(20,69): warning SYSLIB0023: 'RNGCryptoServiceProvider' is obsolete: 'RNGCryptoServiceProvider is obsolete. To generate a random number, use one of the RandomNumberGenerator static methods instead.' (https://aka.ms/dotnet-warnings/SYSLIB0023) [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/app/Husk.cs(440,37): warning CA2022: Avoid inexact read with 'System.Net.Sockets.NetworkStream.Read(byte[], int, int)' (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022) [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+  Capri.Cross -> /workspace/capri-desktop/out/cross/Capri.dll
+
+Build succeeded.
+
+/workspace/capri-desktop/cross/Pet.Mainframe.cs(310,29): warning CS0108: 'Pet.FrameSize(int)' hides inherited member 'TopLevel.FrameSize'. Use the new keyword if hiding was intended. [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/app/RemoteCrypto.cs(20,33): warning SYSLIB0023: 'RNGCryptoServiceProvider' is obsolete: 'RNGCryptoServiceProvider is obsolete. To generate a random number, use one of the RandomNumberGenerator static methods instead.' (https://aka.ms/dotnet-warnings/SYSLIB0023) [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/cross/FirstRun.cs(85,24): warning CS0108: 'FirstRunCard.Zoomed()' hides inherited member 'MainframeWindow.Zoomed'. Use the new keyword if hiding was intended. [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/cross/MainframeTheme.cs(390,23): warning CS0108: 'NeonSwitch.Checked' hides inherited member 'ToggleButton.Checked'. Use the new keyword if hiding was intended. [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/cross/MainframeMemory.cs(105,31): warning CS0108: 'MemorySheet.Name(Control)' hides inherited member 'StyledElement.Name'. Use the new keyword if hiding was intended. [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/cross/Talk.cs(666,54): warning CS0162: Unreachable code detected [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/app/RemoteCrypto.cs(20,69): warning SYSLIB0023: 'RNGCryptoServiceProvider' is obsolete: 'RNGCryptoServiceProvider is obsolete. To generate a random number, use one of the RandomNumberGenerator static methods instead.' (https://aka.ms/dotnet-warnings/SYSLIB0023) [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+/workspace/capri-desktop/app/Husk.cs(440,37): warning CA2022: Avoid inexact read with 'System.Net.Sockets.NetworkStream.Read(byte[], int, int)' (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022) [/workspace/capri-desktop/cross/Capri.Cross.csproj]
+    8 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:14.37

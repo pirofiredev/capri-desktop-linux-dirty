@@ -37,7 +37,8 @@ namespace CapriDesktop
                 {
                     "menu" => new GlassMenuFixture(),
                     "fixture" => new GlassRendererFixture(),
-                    _ => throw new ArgumentException("Unknown scene: " + sceneName + ". Available: menu, fixture")
+                    "home" => new MainframeGlassHome(),
+                    _ => throw new ArgumentException("Unknown scene: " + sceneName + ". Available: menu, fixture, home")
                 };
 
                 int width = (int)scene.Size.Width;

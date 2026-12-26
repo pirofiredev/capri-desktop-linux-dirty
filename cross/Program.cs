@@ -53,6 +53,16 @@ namespace CapriDesktop
                 try { MainframeGlassHomeTest.Run(); return 0; }
                 catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
             }
+            if (args.Length >= 1 && args[0] == "--glass-ui-window")
+            {
+                Console.WriteLine("Starting GlassUi live window on Wayland/X11...");
+                return GlassUiLiveRunner.Run();
+            }
+            if (args.Length >= 1 && args[0] == "--glass-ui-sim")
+            {
+                try { GlassUiWindowSimulator.Run(); return 0; }
+                catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
+            }
 
             if (args.Length >= 3 && args[0] == "--glass-shot")
             {

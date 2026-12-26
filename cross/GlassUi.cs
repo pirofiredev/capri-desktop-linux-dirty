@@ -6,6 +6,14 @@ namespace CapriDesktop
 {
     internal enum GlassButton { K, KSmall, KGhost, KRed, KRedWide, Ob, ObSmall, Link, Cta, CtaSmall }
 
+    
+    internal struct GlassKeyEvent
+    {
+        internal string Key;
+        internal char Char;
+        internal bool IsChar;
+    }
+
     internal sealed class GlassUi
     {
         internal static readonly Color Ink = Color.FromArgb(255, 138, 132);
@@ -29,6 +37,7 @@ namespace CapriDesktop
         private static readonly GlassFont fCta = new GlassFont(GlassFace.Rajdhani, 700, 16, .16f, 16, false);
         private static readonly GlassFont fCtaSmall = new GlassFont(GlassFace.Rajdhani, 700, 14, .16f, 14, false);
         private static readonly GlassFont fKey = new GlassFont(GlassFace.Rajdhani, 700, 11, .06f, 11, false);
+        private static readonly GlassFont fDrop = new GlassFont(GlassFace.Rajdhani, 700, 13, .12f, 13, true);
 
         private static readonly GlassGradient itemStripes = GlassGradient.Stripes(135, Color.FromArgb(23, 255, 95, 88), 2, 7);
         private static readonly GlassGradient itemStripesOn = GlassGradient.Stripes(135, Color.FromArgb(18, 94, 240, 246), 2, 7);
@@ -56,6 +65,18 @@ namespace CapriDesktop
         internal bool Booting;
         internal float ScrollAlpha = 1;
 
+        
+        
+        internal string KeyDown;
+        internal readonly List<GlassKeyEvent> Events = new List<GlassKeyEvent>();
+        internal bool KeyboardUsed;
+        internal string Typed;
+
+        private int focusStep;
+        private string lastFocus;
+        private bool focusChanged;
+        private readonly Dictionary<string, int> kinds = new Dictionary<string, int>(StringComparer.Ordinal);
+
         private const int KindButton = 0, KindStep = 3;
 
         
@@ -81,13 +102,32 @@ namespace CapriDesktop
             Anim = anim;
             Now = now;
             order.Clear();
+            kinds.Clear();
+            overlays.Clear();
             nextHot = null;
             nextClickable = false;
             RawMouse = Mouse;
+            closeMenu = null;
+            if (focusStep != 0 && previous.Count > 0)
+            {
+                int at = Focus == null ? -1 : previous.IndexOf(Focus);
+                int n = previous.Count;
+                at = at < 0 ? (focusStep > 0 ? 0 : n - 1) : ((at + focusStep) % n + n) % n;
+                Focus = previous[at];
+                KeyboardUsed = true;
+            }
+            focusStep = 0;
+            if (Pressed) { KeyboardUsed = false; DoubleClick = DoubleClick && Pressed; }
+            if (Events.Count != 0) KeyboardUsed = true;
+            focusChanged = Focus != lastFocus;
+            lastFocus = Focus;
         }
 
         internal void End()
         {
+            FlushOverlays();
+            if (closeMenu != null && openMenu == closeMenu) openMenu = null;
+            closeMenu = null;
             if (Pressed && Active != null && Active != nextHot) Active = nextHot;
             if (Released || !Down) Active = null;
             lastMouse = RawMouse;
@@ -98,6 +138,9 @@ namespace CapriDesktop
             if (Pressed) DoubleClick = false;
             Pressed = Released = false;
             Wheel = 0;
+            KeyDown = null;
+            Typed = null;
+            Events.Clear();
             previous = new List<string>(order);
         }
 
@@ -113,6 +156,8 @@ namespace CapriDesktop
 
         private bool Candidate(string id, RectangleF box, bool clickable)
         {
+            
+            if (openMenu != null && id != openMenu && !id.StartsWith(openMenu + ".", StringComparison.Ordinal)) return false;
             if (!Over(box)) return false;
             nextHot = id;
             nextClickable = clickable;
@@ -121,7 +166,7 @@ namespace CapriDesktop
 
         private bool Interact(string id, RectangleF box, bool focusable, int kind)
         {
-            if (focusable) order.Add(id);
+            if (focusable) { order.Add(id); kinds[id] = kind; }
             Candidate(id, box, true);
             bool click = false;
             if (Pressed && Hot == id)
@@ -134,7 +179,33 @@ namespace CapriDesktop
                 if (Hot == id) click = true;
                 Active = null;
             }
+            
+            if (focusable && Focus == id)
+            {
+                for (int i = 0; i < Events.Count; i++)
+                {
+                    GlassKeyEvent e = Events[i];
+                    if (e.IsChar) continue;
+                    if (kind == KindButton && (e.Key == "Enter" || e.Key == "Space")) click = true;
+                    else if (kind == KindStep)
+                    {
+                        if (e.Key == "Left" || e.Key == "Up") Move(-1);
+                        else if (e.Key == "Right" || e.Key == "Down") Move(1);
+                        else if (e.Key == "Enter" || e.Key == "Space") click = true;
+                    }
+                }
+            }
             return click;
+        }
+
+        
+        internal void Move(int step) { focusStep = step; }
+
+        
+        internal bool Escape()
+        {
+            if (openMenu != null) { closeMenu = openMenu; return true; }
+            return false;
         }
 
         private float PressOf(string id, bool active)
@@ -524,6 +595,129 @@ namespace CapriDesktop
             GlassScrollState s;
             if (!scrolls.TryGetValue(id, out s)) scrolls[id] = s = new GlassScrollState();
             s.Target = Math.Max(0, y);
+        }
+
+        
+
+        private sealed class GlassOverlay
+        {
+            internal float X, Y;
+            internal Action Draw;
+        }
+        private readonly List<GlassOverlay> overlays = new List<GlassOverlay>();
+        private string openMenu, closeMenu;
+        private int menuHot;
+
+        internal bool MenuOpen { get { return openMenu != null; } }
+
+        private void FlushOverlays()
+        {
+            for (int i = 0; i < overlays.Count; i++)
+            {
+                G.Save();
+                G.Translate(overlays[i].X, overlays[i].Y);
+                try { overlays[i].Draw(); }
+                finally { G.Restore(); }
+            }
+            overlays.Clear();
+        }
+
+        private const int KindMenu = 4;
+
+        
+        
+        internal int Dropdown(string id, RectangleF box, string label, string[] options, int index)
+        {
+            bool click = Interact(id, box, true, KindMenu);
+            bool open = openMenu == id;
+            bool byKey = false;
+            if (!open && Focus == id)
+                for (int i = 0; i < Events.Count; i++)
+                    if (!Events[i].IsChar && (Events[i].Key == "Enter" || Events[i].Key == "Space")) { click = true; byKey = true; }
+            bool hot = IsHot(id);
+            int result = index;
+            Color rim = Tween(id + ".r", hot ? Red : A(.6f, 255, 95, 88), GlassMoves.LightMs);
+            PressScale(id, box, 1 - GlassMoves.SmallPunch, 0);
+            G.Fill(box, A(.25f, 90, 18, 28));
+            G.Inset(box, rim, 1);
+            string shown = !string.IsNullOrEmpty(label) ? label : (options != null && index >= 0 && index < options.Length ? options[index] : "");
+            Txt(shown, fDrop, Ink, new RectangleF(box.X + 10, box.Y, box.Width - 36, box.Height), GlassAlign.Left);
+            float turn = Anim.Value(id + ".t", open ? 1f : 0f, GlassMoves.RailMs + 20, GlassEase.Out, GlassKind.Move, Now);
+            G.Save();
+            G.RotateAt(GlassMoves.DropAngle * turn, box.Right - 10 - 4.5f, box.Y + box.Height / 2);
+            try { GlassIconsPort.Plain(G, "chevron-down", new RectangleF(box.Right - 10 - 9, box.Y + (box.Height - 6) / 2, 9, 6), Ink); }
+            catch (KeyNotFoundException) { }
+            G.Restore();
+            if (click)
+            {
+                if (open) closeMenu = id;
+                else { openMenu = id; menuHot = byKey ? Math.Max(0, index) : -1; Anim.Play(id + ".drop", Now); }
+                return result;
+            }
+            if (!open || options == null) return result;
+            float mw = box.Width, mh = 8 + options.Length * 28;
+            RectangleF menu = new RectangleF(box.Right - mw, box.Y + 32, mw, mh);
+            if (Pressed && !menu.Contains(Mouse) && !box.Contains(Mouse)) closeMenu = id;
+            if (Focus == id)
+            {
+                for (int i = 0; i < Events.Count; i++)
+                {
+                    GlassKeyEvent e = Events[i];
+                    if (e.IsChar) continue;
+                    if (e.Key == "Down") menuHot = Math.Min(options.Length - 1, menuHot + 1);
+                    else if (e.Key == "Up") menuHot = Math.Max(0, menuHot - 1);
+                    else if ((e.Key == "Enter" || e.Key == "Space") && menuHot >= 0 && menuHot < options.Length) { result = menuHot; closeMenu = id; }
+                }
+            }
+            int hotItem = -1;
+            for (int i = 0; i < options.Length; i++)
+            {
+                RectangleF o = new RectangleF(menu.X + 4, menu.Y + 4 + i * 28, mw - 8, 28);
+                string oid = id + ".o" + i;
+                bool oc = Interact(oid, o, false, KindButton);
+                if (IsHot(oid)) hotItem = i;
+                if (oc) { result = i; closeMenu = id; }
+            }
+            if (hotItem >= 0) menuHot = hotItem;
+            string[] list = options;
+            int current = index;
+            string key = id;
+            float ox = offsetX, oy = offsetY;
+            overlays.Add(new GlassOverlay { X = ox, Y = oy, Draw = delegate { DrawMenu(key, menu, list, current, menuHot); } });
+            return result;
+        }
+
+        
+        
+        private void DrawMenu(string id, RectangleF menu, string[] options, int current, int hotItem)
+        {
+            float t = Anim.Run(id + ".drop", 0, Full ? GlassMoves.DropMs : GlassMoves.ReducedInMs, Now);
+            GlassPose pose = t >= 0 && t < 1 ? (Full ? GlassMoves.Drop(t) : new GlassPose(GlassMoves.FadeIn(t))) : new GlassPose(1);
+            G.PushOpacity(pose.Opacity);
+            G.Save();
+            G.Translate(0, pose.Y);
+            if (pose.ScaleY != 1) G.ScaleAt(1, pose.ScaleY, menu.X + menu.Width * GlassMoves.DropOriginX, menu.Y);
+            G.Blur(GlassPath.Rect(new RectangleF(menu.X, menu.Y + 10, menu.Width, menu.Height)), A(.55f, 0, 0, 0), 14);
+            G.Fill(menu, Deep);
+            G.Inset(menu, Red, 1);
+            for (int i = 0; i < options.Length; i++)
+            {
+                RectangleF o = new RectangleF(menu.X + 4, menu.Y + 4 + i * 28, menu.Width - 8, 28);
+                string oid = id + ".o" + i;
+                float ot = Full ? Anim.Run(id + ".drop", GlassMoves.DropDelay(i), GlassMoves.DropItemMs, Now) : -1;
+                GlassPose op = ot >= 0 && ot < 1 && Full ? GlassMoves.Up(ot) : new GlassPose(1);
+                G.PushOpacity(op.Opacity);
+                G.Save();
+                G.Translate(0, op.Y);
+                bool hovered = IsHot(oid) || hotItem == i;
+                Color fill = Tween(oid + ".f", hovered ? A(.14f, 255, 95, 88) : A(0, 255, 95, 88), GlassMoves.LightMs);
+                G.Fill(o, fill);
+                Txt(options[i], fDrop, i == current ? Cyan : Ink, new RectangleF(o.X + 10, o.Y, o.Width - 10, o.Height), GlassAlign.Left);
+                G.Restore();
+                G.Pop();
+            }
+            G.Restore();
+            G.Pop();
         }
 
         

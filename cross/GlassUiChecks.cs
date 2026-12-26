@@ -13,6 +13,7 @@ namespace CapriDesktop
                 ("glass ui coords", GlassUiCoordinateTest.Run),
                 ("glass ui alpha", GlassUiAlphaTest.Run),
                 ("glass ui 6.2", GlassUi6_2Test.Run),
+                ("glass ui 6.3", GlassUi6_3Test.Run),
                 ("glass home integration", MainframeGlassHomeTest.Run)
             };
             foreach ((string name, Action run) in suites)

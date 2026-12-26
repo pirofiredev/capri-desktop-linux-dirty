@@ -18,6 +18,9 @@ namespace CapriDesktop
         internal float Wheel { get; set; }
 
         
+        internal string KeyDown { get { return home.KeyDown; } set { home.KeyDown = value; } }
+
+        
         internal int Clicks { get { return home.Clicks; } set { home.Clicks = value; } }
         
         public void Draw(GlassCanvas g, double now)
@@ -26,6 +29,7 @@ namespace CapriDesktop
             home.Down = Down;
             home.Pressed = Pressed;
             home.Released = Released;
+            home.Wheel = Wheel;
             
             
             var panelPath = GlassPath.Poly(0, 0, 462, 0, 484, 22, 484, 336, 476, 344, 476, 840, 456, 860, 0, 860);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using SkiaSharp;
 
 namespace CapriDesktop
@@ -29,6 +30,7 @@ namespace CapriDesktop
         private string picked = "computer";
         private int chip, sort;
         private float dir = 1;
+        private string recent = "";
         private const string In = "home.in", Deal = "home.deal", Type = "home.type", Pop = "home.pop", Count = "home.count";
         private bool entered;
         internal bool WantFullMotion = true;
@@ -215,6 +217,25 @@ namespace CapriDesktop
         private int tab;
 
         
+        internal string KeyDown
+        {
+            get { return ui.KeyDown; }
+            set { ui.KeyDown = value; }
+        }
+
+        internal List<GlassKeyEvent> KeyEvents
+        {
+            get { return ui.Events; }
+        }
+
+        
+        private void Cycle(int step)
+        {
+            tab = ((tab + step) % tabNames.Length + tabNames.Length) % tabNames.Length;
+            anim.Play("home.tab." + tab + ".pop", now);
+        }
+
+        
         private static void KeyCap(GlassCanvas g, RectangleF box, string cap)
         {
             g.Inset(box, A(.75f, 255, 95, 88), 1);
@@ -233,6 +254,12 @@ namespace CapriDesktop
 
             
             if (!entered) { anim.Play(In, now); anim.Play(Deal, now); anim.Play(Count, now); entered = true; }
+
+            
+            
+            if (ui.KeyDown == "Q") Cycle(-1);
+            else if (ui.KeyDown == "E") Cycle(1);
+            else if (ui.KeyDown == "F") { Clicks++; Console.WriteLine("Key F: open " + Picked.Name); }
 
             DrawHeader(g);
             DrawSpine(g);
@@ -367,21 +394,46 @@ namespace CapriDesktop
         }
 
         
+        
         private void DrawTitleRow(GlassCanvas g)
         {
             g.Text("TOOLS", fTitleRow, Red, new RectangleF(0, 173.4f, 80, 28), GlassAlign.Left, 1, false);
             g.Text("[12]", fCount, Cyan, new RectangleF(73.6f, 177.9f, 40, 19), GlassAlign.Left, 1, false);
             KSmall(g, new RectangleF(118, 174.4f, 108, 26), "NEONI PAD \u203a", 1);
             g.Text("SORTING", fSort, MeterRed, new RectangleF(237.1f, 181.3f, 60, 12.1f), GlassAlign.Left, 1, false);
-            
-            RectangleF drop = new RectangleF(298, 173.4f, 140, 28);
-            g.Fill(drop, A(.25f, 90, 18, 28));
-            g.Inset(drop, A(.6f, 255, 95, 88), 1);
-            g.Text("CATEGORY", fDrop, Ink, new RectangleF(drop.X + 10, drop.Y + (drop.Height - fDrop.Line) / 2, drop.Width - 36, fDrop.Line), GlassAlign.Left, 1, false);
-            g.Save();
-            g.Translate(drop.Right - 19, drop.Y + (drop.Height - 6) / 2);
-            g.Fill(GlassPath.Poly(0, 0, 9, 0, 4.5f, 6), Ink);
-            g.Restore();
+            int chosen = ui.Dropdown("home.sort", new RectangleF(298, 173.4f, 140, 28), Sorts[sort], Sorts, sort);
+            if (chosen >= 0 && chosen != sort && chosen < Sorts.Length)
+            {
+                sort = chosen;
+                anim.Play(Deal, now);
+                anim.Play(Count, now);
+            }
+        }
+
+        internal static readonly string[] Sorts = { "CATEGORY", "A\u2013Z", "RECENT" };
+
+        
+        private GlassHomeTool[] Order(int chipIndex, int sortIndex)
+        {
+            List<GlassHomeTool> list = new List<GlassHomeTool>();
+            foreach (GlassHomeTool tool in All) if (chipIndex == 0 || tool.Cat == chipIndex - 1) list.Add(tool);
+            if (sortIndex == 1) return list.OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase).ToArray();
+            if (sortIndex == 2)
+            {
+                List<string> seen = new List<string>((recent ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+                return list.OrderBy(t => { int at = seen.IndexOf(t.Id); return at < 0 ? int.MaxValue : at; }).ToArray();
+            }
+            return list.OrderBy(t => t.Cat).ToArray();
+        }
+
+        
+        internal static string Remember(string recent, string id)
+        {
+            List<string> ids = new List<string>((recent ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+            ids.Remove(id);
+            ids.Insert(0, id);
+            if (ids.Count > 40) ids.RemoveRange(40, ids.Count - 40);
+            return string.Join(",", ids);
         }
 
         
@@ -460,15 +512,13 @@ namespace CapriDesktop
         }
 
         
+        
         private GlassHomeTool[] Shown
         {
             get
             {
-                if (chip == 0) return All;
-                List<GlassHomeTool> shown = new List<GlassHomeTool>();
-                int cat = chip - 1;
-                foreach (GlassHomeTool tool in All) if (tool.Cat == cat) shown.Add(tool);
-                return shown.ToArray();
+                GlassHomeTool[] ordered = Order(chip, sort);
+                return ordered;
             }
         }
 
@@ -481,8 +531,10 @@ namespace CapriDesktop
         private double now;
 
         
+        
         private void Pick(GlassHomeTool tool)
         {
+            recent = Remember(recent, tool.Id);
             if (picked == tool.Id) return;
             picked = tool.Id;
             anim.Play(Type, now);

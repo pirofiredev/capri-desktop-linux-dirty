@@ -72,6 +72,14 @@ namespace CapriDesktop
         public static GlassPose Rise(float t, float dir = 1) { return Enter(GlassEase.Out.At(t), dir * RiseX, 0); }
         public static GlassPose Up(float t, float restOpacity = 1) { return Enter(GlassEase.Out.At(t), 0, UpY, restOpacity); }
 
+        public static GlassPose Drop(float t)
+        {
+            float p = GlassEase.Out.At(t);
+            GlassPose pose = Enter(p, 0, DropY);
+            pose.ScaleY = Mix(DropScaleY, 1, p);
+            return pose;
+        }
+
         public static float Type(float t, int chars = TypeSteps) { return GlassCurve.Step(t, chars, false); }
         public static float Flick(float t) { return GlassAnim.Keys(t, flickOffsets, flickOpacity, GlassEase.Linear); }
 
@@ -94,6 +102,9 @@ namespace CapriDesktop
 
         public static float Sweep(float t, float width = 1) { return SweepWidths * width * GlassEase.Out.At(t); }
         public static float Charge(float t, float width = 1) { return width * Mix(ChargeFrom, ChargeTo, GlassEase.Out.At(t)); }
+        public const float DropItemMs = 220, DropSecondMs = 35, DropThirdMs = 70, DropArrowMs = 220, DropAngle = 180;
+        public static float DropDelay(int index) { return index == 1 ? DropSecondMs : index == 2 ? DropThirdMs : 0; }
+
         public static float Tick(float t) { return Mix(TickScale, 1, GlassEase.Back.At(t)); }
     }
 }

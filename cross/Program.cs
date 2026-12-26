@@ -48,6 +48,11 @@ namespace CapriDesktop
                 try { GlassUi6_2Test.Run(); return 0; }
                 catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
             }
+            if (args.Length >= 1 && args[0] == "--glass-ui-6-3")
+            {
+                try { GlassUi6_3Test.Run(); return 0; }
+                catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
+            }
             if (args.Length >= 1 && args[0] == "--home-test")
             {
                 try { MainframeGlassHomeTest.Run(); return 0; }

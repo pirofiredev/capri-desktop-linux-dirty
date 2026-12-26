@@ -48,6 +48,8 @@ namespace CapriDesktop
             panel.PointerPressed += OnPointerPressed;
             panel.PointerReleased += OnPointerReleased;
             panel.PointerWheelChanged += OnPointerWheel;
+            panel.KeyDown += OnKeyDown;
+            panel.Focusable = true;
             
             Console.WriteLine("=== GlassUi Live Window ===");
             Console.WriteLine("Panel-only view (484×860) - no header or spine");
@@ -57,54 +59,46 @@ namespace CapriDesktop
         private void OnPointerMoved(object sender, PointerEventArgs e)
         {
             var pos = e.GetPosition(panel);
-            mousePos = new PointF((float)pos.X, (float)pos.Y);
+            lock (inputLock) mousePos = new PointF((float)pos.X, (float)pos.Y);
         }
         
         private void OnPointerPressed(object sender, PointerPressedEventArgs e)
         {
             if (e.GetCurrentPoint(panel).Properties.IsLeftButtonPressed)
             {
-                mouseDown = true;
-                mousePressed = true;
-                
-                float fullX = mousePos.X + 48;
-                float fullY = mousePos.Y + 130;
-                Console.WriteLine($"Click at window ({mousePos.X:F1}, {mousePos.Y:F1}) -> full ({fullX:F1}, {fullY:F1})");
-                
-                
-                float pageX = fullX - 68;
-                float pageY = fullY - 270;
-                Console.WriteLine($"  -> page coords ({pageX:F1}, {pageY:F1})");
-                
-                
-                if (pageY >= 266.4f && pageY < 266.4f + 3*102)
-                {
-                    int col = (int)(pageX / 112);
-                    int row = (int)((pageY - 266.4f) / 102);
-                    if (col >= 0 && col < 4 && row >= 0 && row < 3)
-                    {
-                        int tileIndex = row * 4 + col;
-                        if (tileIndex < 12)
-                        {
-                            Console.WriteLine($"  -> Should hit tile {tileIndex} (row {row}, col {col})");
-                        }
-                    }
-                }
+                lock (inputLock) { mouseDown = true; mousePressed = true; }
             }
         }
         
         private void OnPointerReleased(object sender, PointerReleasedEventArgs e)
         {
-            mouseDown = false;
-            mouseReleased = true;
+            lock (inputLock) { mouseDown = false; mouseReleased = true; }
         }
 
         private void OnPointerWheel(object sender, PointerWheelEventArgs e)
         {
             
             float dy = (float)e.Delta.Y;
-            mouseWheel += Math.Abs(dy) >= 1 ? Math.Sign(dy) : dy;
+            lock (inputLock) mouseWheel += Math.Abs(dy) >= 1 ? Math.Sign(dy) : dy;
         }
+
+        private void OnKeyDown(object sender, KeyEventArgs e)
+        {
+            
+            lock (inputLock) keyDown = e.Key.ToString();
+        }
+
+        private string keyDown;
+
+        
+        
+        
+        
+        private readonly object inputLock = new object();
+        private PointF frameMouse;
+        private bool frameDown, framePressed, frameReleased;
+        private float frameWheel;
+        private string frameKey;
         
         internal void RenderFrame(SKCanvas canvas, int width, int height, double now)
         {
@@ -120,19 +114,31 @@ namespace CapriDesktop
             surface.Canvas.Clear(SKColors.Transparent);
             
             
-            home.Mouse = mousePos;
-            home.Down = mouseDown;
-            home.Pressed = mousePressed;
-            home.Released = mouseReleased;
-            home.Wheel = mouseWheel;
-            mouseWheel = 0;
+            
+            lock (inputLock)
+            {
+                frameMouse = mousePos;
+                frameDown = mouseDown;
+                framePressed = mousePressed;
+                frameReleased = mouseReleased;
+                frameWheel = mouseWheel;
+                frameKey = keyDown;
+                mousePressed = false;
+                mouseReleased = false;
+                mouseWheel = 0;
+                keyDown = null;
+            }
+
+            home.Mouse = frameMouse;
+            home.Down = frameDown;
+            home.Pressed = framePressed;
+            home.Released = frameReleased;
+            home.Wheel = frameWheel;
+            home.KeyDown = frameKey;
             
             var g = new Glass2D();
             g.Frame(surface, home, now, 1);
-            
-            mousePressed = false;
-            mouseReleased = false;
-            
+
             using var image = surface.Snapshot();
             canvas.DrawImage(image, 0, 0);
         }

@@ -10,6 +10,7 @@ using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
+using SkiaSharp;
 
 namespace CapriDesktop
 {
@@ -27,6 +28,46 @@ namespace CapriDesktop
         [STAThread]
         private static int Main(string[] args)
         {
+            if (args.Length >= 3 && args[0] == "--glass-shot")
+            {
+                string sceneName = args[1];
+                string outPath = args[2];
+
+                IGlassScene scene = sceneName switch
+                {
+                    "menu" => new GlassMenuFixture(),
+                    _ => throw new ArgumentException("Unknown scene: " + sceneName + ". Available: menu")
+                };
+
+                int width = (int)scene.Size.Width;
+                int height = (int)scene.Size.Height;
+                int scale = 2;
+
+                SKImageInfo info = new SKImageInfo(width * scale, height * scale);
+                using (SKSurface surface = SKSurface.Create(info))
+                {
+                    if (surface == null) throw new Exception("Failed to create Skia surface");
+
+                    Glass2D renderer = new Glass2D();
+                    renderer.Frame(surface, scene, 0, scale);
+
+                    using (SKImage image = surface.Snapshot())
+                    using (SKData data = image.Encode(SKEncodedImageFormat.Png, 100))
+                    {
+                        string dir = Path.GetDirectoryName(outPath);
+                        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+
+                        using (FileStream file = File.OpenWrite(outPath))
+                        {
+                            data.SaveTo(file);
+                        }
+                    }
+                }
+
+                Console.WriteLine("Rendered " + sceneName + " to " + outPath + " (400x300 @ 2x)");
+                return 0;
+            }
+
             ConnectChatGPT = Array.IndexOf(args, "--connect-chatgpt") >= 0;
             Mods.NoneThisRun = Array.IndexOf(args, "--no-mods") >= 0 && Array.IndexOf(args, "--smoke") < 0;
             if (args.Length > 0 && args[0] == "--hook") return HuskHook.Run(args.Length > 1 ? args[1] : "");

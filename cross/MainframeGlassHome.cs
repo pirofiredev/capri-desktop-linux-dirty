@@ -45,6 +45,8 @@ namespace CapriDesktop
         private static readonly GlassFont fDim = new GlassFont(GlassFace.Mono, 400, 11.5f, 0, 15.525f, false);
         private static readonly GlassFont fNum = new GlassFont(GlassFace.Mono, 400, 12.5f, 0, 12.5f, false);
         private static readonly GlassFont fTitleRow = new GlassFont(GlassFace.Rajdhani, 700, 22, .08f, 28, true);
+        private static readonly GlassFont fK = new GlassFont(GlassFace.Title, 700, 11, .12f, 11, true);
+        private static readonly GlassFont fKSmall = new GlassFont(GlassFace.Title, 700, 10, .12f, 10, true);
         private static readonly GlassFont fCount = new GlassFont(GlassFace.Rajdhani, 700, 15, 0, 19, true);
         private static readonly GlassFont fSort = new GlassFont(GlassFace.Rajdhani, 600, 11, .18f, 12.1f, true);
         private static readonly GlassFont fName = new GlassFont(GlassFace.Rajdhani, 700, 10.5f, .08f, 12.075f, true);
@@ -199,7 +201,8 @@ namespace CapriDesktop
             g.Text("Motion:", fDim, DimInk, new RectangleF(124, 109.1f, 58, 15.5f), GlassAlign.Left, 1, true);
             KSmall(g, new RectangleF(184, 104.9f, 86, 24), "FULL", 0);
             g.Text("Set once:", fDim, DimInk, new RectangleF(282, 109.1f, 68, 15.5f), GlassAlign.Left, 1, true);
-            KSmall(g, new RectangleF(364, 104.9f, 74, 24), "SETUP >", 0);
+            float setupW = (float)Math.Ceiling(g.Measure("SETUP", fK, 100, 1).Width) + 18 + 12;
+            KSmall(g, new RectangleF(428 - setupW, 104.9f, setupW, 24), "SETUP >", 0);
         }
         private static void Cell(GlassCanvas g, string label, string value, float x, float y, bool line)
         {
@@ -348,7 +351,8 @@ namespace CapriDesktop
             g.Inset(ib, Color.FromArgb(140, hue.R, hue.G, hue.B), 1);
             GlassIconsPort.Rich(g, tool.Icon, glyph, Hues[tool.Cat], .7f);
             g.Text(tool.Name, fNameBig, Red, new RectangleF(66, 522.4f, 130, 21), GlassAlign.Left, 1, false);
-            g.Text("TOOL \u00b7 " + Cats[tool.Cat], fType, hue, new RectangleF(196, 529.4f, 120, 11), GlassAlign.Left, 1, false);
+            float nw = g.Measure(tool.Name, fNameBig, 130, 1).Width;
+            g.Text("TOOL \u00b7 " + Cats[tool.Cat], fType, hue, new RectangleF(66 + nw + 8, 529.4f, 120, 11), GlassAlign.Left, 1, false);
             g.Text(tool.Caption, fCap, Ink, new RectangleF(66, 546.4f, 259, 31.2f), GlassAlign.Left, 2, true);
             RectangleF cta = new RectangleF(337, 533, 91, 34);
             g.Fill(GlassPath.CutBottomRight(cta, 8), Cyan);
@@ -384,7 +388,7 @@ namespace CapriDesktop
             float x = 55.8f;
             for (int i = 0; i < 4; i++)
             {
-                float w = (float)Math.Ceiling(labels[i].Length * 6.1f) + 18;
+                float w = (float)Math.Ceiling(g.Measure(labels[i], fK, 200, 1).Width) + 18;
                 KSmall(g, new RectangleF(x, 655.6f, w, 24), labels[i], 0);
                 x += w + 8;
             }

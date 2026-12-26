@@ -270,19 +270,37 @@ namespace CapriDesktop
         }
         public override void Text(string text, GlassFont font, Color c, RectangleF box, GlassAlign align, int lines, bool ellipsis)
         {
-            if (c.A == 0 || string.IsNullOrEmpty(text)) return;
+            if (c.A == 0 || string.IsNullOrEmpty(text) || box.Width <= 0) return;
             text = font.Shown(text);
             using (SKPaint paint = new SKPaint())
             {
                 paint.Color = new SKColor(c.R, c.G, c.B, c.A);
                 paint.TextSize = font.Size;
                 paint.IsAntialias = true;
-                paint.Typeface = SKTypeface.FromFamilyName("sans-serif", SKFontStyle.Normal);
+                paint.Typeface = Typeface(font);
+                float w = paint.MeasureText(text);
+                float x = box.X;
+                if (align == GlassAlign.Center) x = box.X + Math.Max(0, (box.Width - w) / 2);
+                else if (align == GlassAlign.Right) x = Math.Max(box.X, box.Right - w);
                 float y = box.Y + font.Line * 0.75f;
-                canvas.DrawText(text, box.X, y, paint);
+                canvas.DrawText(text, x, y, paint);
             }
         }
-        public override SizeF Measure(string text, GlassFont font, float width, int lines) { return new SizeF(width, lines * font.Line); }
+        public override SizeF Measure(string text, GlassFont font, float width, int lines)
+        {
+            if (string.IsNullOrEmpty(text) || font.Size <= 0) return new SizeF(0, lines * font.Line);
+            using (SKPaint paint = new SKPaint())
+            {
+                paint.TextSize = font.Size;
+                paint.Typeface = Typeface(font);
+                float w = paint.MeasureText(font.Shown(text));
+                return new SizeF(Math.Min(w, width), lines * font.Line);
+            }
+        }
+        private SKTypeface Typeface(GlassFont font)
+        {
+            return SKTypeface.FromFamilyName("sans-serif", new SKFontStyle(font.Weight >= 700 ? SKFontStyleWeight.Bold : SKFontStyleWeight.Normal, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright));
+        }
         public void Dispose() { }
     }
     internal static class GlassSkia

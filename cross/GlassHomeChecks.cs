@@ -55,9 +55,9 @@ namespace CapriDesktop
                     throw new Exception("(60,12) is " + Show(plate) + ", not the plate gradient");
                 SKColor bed = PagePixel(shot, 400, 570);
                 if (Math.Abs(bed.Alpha - 237) > 14 || Math.Abs(bed.Red - 28) > 14) throw new Exception("(400,570) is " + Show(bed) + ", not the strip bed blend");
-                SKColor cta = PagePixel(shot, 380, 550);
+                SKColor cta = PagePixel(shot, 365, 550);
                 if (Math.Abs(cta.Red - 94) > 14 || Math.Abs(cta.Green - 240) > 14 || Math.Abs(cta.Blue - 246) > 14)
-                    throw new Exception("(380,550) is " + Show(cta) + ", not the OPEN cta cyan");
+                    throw new Exception("(365,550) is " + Show(cta) + ", not the OPEN cta cyan");
             });
             Look(checks, "the ALL chip's on-tint, the DO chip's off-fill and the kofi banner draw", delegate
             {

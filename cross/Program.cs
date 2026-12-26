@@ -36,7 +36,8 @@ namespace CapriDesktop
                 IGlassScene scene = sceneName switch
                 {
                     "menu" => new GlassMenuFixture(),
-                    _ => throw new ArgumentException("Unknown scene: " + sceneName + ". Available: menu")
+                    "fixture" => new GlassRendererFixture(),
+                    _ => throw new ArgumentException("Unknown scene: " + sceneName + ". Available: menu, fixture")
                 };
 
                 int width = (int)scene.Size.Width;

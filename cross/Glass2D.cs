@@ -29,6 +29,8 @@ namespace CapriDesktop
             try
             {
                 canvas.Clear(SKColors.Transparent);
+                canvas.Save(); saveDepth++;
+                canvas.Scale(scale, scale);
                 scene.Draw(this, now);
             }
             finally
@@ -203,29 +205,33 @@ namespace CapriDesktop
         }
         private SKShader MakeGradient(GlassGradient g, RectangleF box)
         {
+            if (g.Stops.Length == 0) return SKShader.CreateColor(SKColors.Transparent);
+            GlassStop last = g.Stops[g.Stops.Length - 1];
+            if (g.Stops.Length == 1 || (g.Px && last.At <= 0)) return SKShader.CreateColor(ToSk(last.Color));
             if (g.Radial)
             {
                 SKPoint center = float.IsNaN(g.At.X) ? new SKPoint(box.X + box.Width/2, box.Y + box.Height/2) : new SKPoint(g.At.X, g.At.Y);
                 float radius = g.Radius.Width > 0 ? g.Radius.Width : Math.Max(box.Width, box.Height) * 0.707f;
                 SKColor[] colors = new SKColor[g.Stops.Length];
                 float[] positions = new float[g.Stops.Length];
-                for (int i = 0; i < g.Stops.Length; i++) { colors[i] = new SKColor(g.Stops[i].Color.R, g.Stops[i].Color.G, g.Stops[i].Color.B, g.Stops[i].Color.A); positions[i] = g.Stops[i].At; }
+                for (int i = 0; i < g.Stops.Length; i++) { colors[i] = ToSk(g.Stops[i].Color); positions[i] = g.Stops[i].At; }
                 return SKShader.CreateRadialGradient(center, radius, colors, positions, SKShaderTileMode.Clamp);
             }
-            else
-            {
-                float angleRad = g.Angle * (float)Math.PI / 180;
-                float dx = (float)Math.Sin(angleRad), dy = -(float)Math.Cos(angleRad);
-                float length = Math.Abs(box.Width * dx) + Math.Abs(box.Height * dy);
-                float cx = box.X + box.Width / 2, cy = box.Y + box.Height / 2, halfLen = length / 2;
-                SKPoint start = new SKPoint(cx - dx * halfLen, cy - dy * halfLen), end = new SKPoint(cx + dx * halfLen, cy + dy * halfLen);
-                SKColor[] colors = new SKColor[g.Stops.Length];
-                float[] positions = new float[g.Stops.Length];
-                float scale = g.Px && g.Stops.Length > 0 ? g.Stops[g.Stops.Length - 1].At : 1;
-                for (int i = 0; i < g.Stops.Length; i++) { colors[i] = new SKColor(g.Stops[i].Color.R, g.Stops[i].Color.G, g.Stops[i].Color.B, g.Stops[i].Color.A); positions[i] = g.Stops[i].At / scale; }
-                return SKShader.CreateLinearGradient(start, end, colors, positions, g.Repeat ? SKShaderTileMode.Repeat : SKShaderTileMode.Clamp);
-            }
+            float angleRad = g.Angle * (float)Math.PI / 180;
+            float dx = (float)Math.Sin(angleRad), dy = -(float)Math.Cos(angleRad);
+            float length = Math.Abs(box.Width * dx) + Math.Abs(box.Height * dy);
+            if (length <= 0 && !g.Px) return SKShader.CreateColor(ToSk(last.Color));
+            float cx = box.X + box.Width / 2, cy = box.Y + box.Height / 2;
+            SKPoint start = new SKPoint(cx - dx * length / 2, cy - dy * length / 2);
+            float unit = g.Px ? last.At : 1;
+            float span = g.Px ? last.At : length;
+            SKPoint end = new SKPoint(start.X + dx * span, start.Y + dy * span);
+            SKColor[] colors2 = new SKColor[g.Stops.Length];
+            float[] positions2 = new float[g.Stops.Length];
+            for (int i = 0; i < g.Stops.Length; i++) { colors2[i] = ToSk(g.Stops[i].Color); positions2[i] = g.Stops[i].At / unit; }
+            return SKShader.CreateLinearGradient(start, end, colors2, positions2, g.Repeat ? SKShaderTileMode.Repeat : SKShaderTileMode.Clamp);
         }
+        private static SKColor ToSk(Color c) { return new SKColor(c.R, c.G, c.B, c.A); }
         public override void Blur(GlassPath shape, Color c, float sigma)
         {
             if (c.A == 0 || sigma <= 0) return;

@@ -13,3 +13,4 @@ worker/.codes-secret
 .idea/
 .github/
 GLASSUI-PORT.md
+port-check.sh

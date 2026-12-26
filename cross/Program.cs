@@ -28,6 +28,32 @@ namespace CapriDesktop
         [STAThread]
         private static int Main(string[] args)
         {
+            if (args.Length >= 1 && args[0] == "--glass-ui-test")
+            {
+                try { GlassUiTest.Run(); return 0; }
+                catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
+            }
+            if (args.Length >= 1 && args[0] == "--glass-ui-coords")
+            {
+                try { GlassUiCoordinateTest.Run(); return 0; }
+                catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
+            }
+            if (args.Length >= 1 && args[0] == "--glass-ui-alpha")
+            {
+                try { GlassUiAlphaTest.Run(); return 0; }
+                catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
+            }
+            if (args.Length >= 1 && args[0] == "--glass-ui-6-2")
+            {
+                try { GlassUi6_2Test.Run(); return 0; }
+                catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
+            }
+            if (args.Length >= 1 && args[0] == "--home-test")
+            {
+                try { MainframeGlassHomeTest.Run(); return 0; }
+                catch (Exception ex) { Console.WriteLine("FAIL: " + ex.Message); return 1; }
+            }
+
             if (args.Length >= 3 && args[0] == "--glass-shot")
             {
                 try

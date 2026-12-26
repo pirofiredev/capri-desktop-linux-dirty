@@ -170,6 +170,7 @@ namespace CapriDesktop
                 GlassFixtureChecks.Checks(checks);
                 GlassHomeChecks.Checks(checks);
                 GlassPreview.Checks(checks);
+                GlassUiChecks.Checks(checks);
                 RapidVoiceShared.Checks(checks);
                 Ears.RapidChecks(checks);
                 SystemSpeaker.Checks(checks);

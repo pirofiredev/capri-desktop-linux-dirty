@@ -63,7 +63,7 @@ namespace CapriDesktop
             {
                 using SKBitmap shot = Shot(1);
                 SKColor all = PagePixel(shot, 10, 240);
-                if (Math.Abs(all.Alpha - 202) > 12 || all.Red < 45) throw new Exception("(10,240) is " + Show(all) + ", not the ALL chip's cyan on-fill");
+                if (Math.Abs(all.Alpha - 216) > 12 || all.Red < 45) throw new Exception("(10,240) is " + Show(all) + ", not the ALL chip's cyan on-fill under the chip ring glow");
                 SKColor off = PagePixel(shot, 90, 240);
                 if (Math.Abs(off.Alpha - 209) > 12 || off.Red > 75) throw new Exception("(90,240) is " + Show(off) + ", not the DO chip's off-fill");
                 SKColor kofi = PagePixel(shot, 200, 596);
@@ -102,7 +102,7 @@ namespace CapriDesktop
             using SKSurface surface = SKSurface.Create(new SKImageInfo((int)(home.Size.Width * scale), (int)(home.Size.Height * scale)));
             if (surface == null) throw new Exception("Skia would not make a surface");
             using Glass2D glass = new Glass2D();
-            glass.Frame(surface, home, 0, scale);
+            glass.Frame(surface, home, 5000, scale);
             using SKImage image = surface.Snapshot();
             using SKData data = image.Encode(SKEncodedImageFormat.Png, 100);
             png = data.ToArray();

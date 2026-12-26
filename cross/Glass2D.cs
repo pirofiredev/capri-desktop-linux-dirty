@@ -278,6 +278,11 @@ namespace CapriDesktop
                 paint.TextSize = font.Size;
                 paint.IsAntialias = true;
                 paint.Typeface = Typeface(font);
+                if (font.Face == GlassFace.Title && NeedsFallback(text, paint.Typeface))
+                {
+                    DrawTextWithFallback(text, font, paint, box, align);
+                    return;
+                }
                 float w = paint.MeasureText(text);
                 float x = box.X;
                 if (align == GlassAlign.Center) x = box.X + Math.Max(0, (box.Width - w) / 2);
@@ -286,20 +291,108 @@ namespace CapriDesktop
                 canvas.DrawText(text, x, y, paint);
             }
         }
+        private static bool NeedsFallback(string text, SKTypeface typeface)
+        {
+            foreach (char ch in text)
+            {
+                if (ch == '>' || ch == '\u203a') return true;
+            }
+            return false;
+        }
+        private void DrawTextWithFallback(string text, GlassFont font, SKPaint paint, RectangleF box, GlassAlign align)
+        {
+            SKTypeface mainFace = paint.Typeface;
+            SKTypeface fallbackFace = Face(Nearest(font.Weight, 5, 6)); 
+            float totalWidth = 0;
+            foreach (char ch in text)
+            {
+                paint.Typeface = (ch == '>' || ch == '\u203a') ? fallbackFace : mainFace;
+                totalWidth += paint.MeasureText(ch.ToString());
+            }
+            float x = box.X;
+            if (align == GlassAlign.Center) x = box.X + Math.Max(0, (box.Width - totalWidth) / 2);
+            else if (align == GlassAlign.Right) x = Math.Max(box.X, box.Right - totalWidth);
+            float y = box.Y + font.Line * 0.75f;
+            foreach (char ch in text)
+            {
+                paint.Typeface = (ch == '>' || ch == '\u203a') ? fallbackFace : mainFace;
+                string charStr = ch.ToString();
+                canvas.DrawText(charStr, x, y, paint);
+                x += paint.MeasureText(charStr);
+            }
+        }
         public override SizeF Measure(string text, GlassFont font, float width, int lines)
         {
             if (string.IsNullOrEmpty(text) || font.Size <= 0) return new SizeF(0, lines * font.Line);
+            text = font.Shown(text);
             using (SKPaint paint = new SKPaint())
             {
                 paint.TextSize = font.Size;
                 paint.Typeface = Typeface(font);
-                float w = paint.MeasureText(font.Shown(text));
+                float w;
+                if (font.Face == GlassFace.Title && NeedsFallback(text, paint.Typeface))
+                {
+                    SKTypeface mainFace = paint.Typeface;
+                    SKTypeface fallbackFace = Face(Nearest(font.Weight, 5, 6)); 
+                    w = 0;
+                    foreach (char ch in text)
+                    {
+                        paint.Typeface = (ch == '>' || ch == '\u203a') ? fallbackFace : mainFace;
+                        w += paint.MeasureText(ch.ToString());
+                    }
+                }
+                else
+                {
+                    w = paint.MeasureText(text);
+                }
                 return new SizeF(Math.Min(w, width), lines * font.Line);
             }
         }
-        private SKTypeface Typeface(GlassFont font)
+        private static readonly SKTypeface[] faceCache = new SKTypeface[7];
+        private static readonly string[] faceNames = { "Title", "Mono", "Rajdhani-Medium", "Rajdhani-SemiBold", "Rajdhani-Bold", "Oxanium-SemiBold", "Oxanium-Bold" };
+        private static SKTypeface Face(int index)
         {
-            return SKTypeface.FromFamilyName("sans-serif", new SKFontStyle(font.Weight >= 700 ? SKFontStyleWeight.Bold : SKFontStyleWeight.Normal, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright));
+            SKTypeface face = faceCache[index];
+            if (face != null) return face;
+            lock (faceCache)
+            {
+                face = faceCache[index];
+                if (face != null) return face;
+                try
+                {
+                    using System.IO.Stream stream = typeof(Glass2D).Assembly.GetManifestResourceStream("Capri.Font." + faceNames[index] + ".ttf");
+                    face = stream == null ? null : SKTypeface.FromStream(stream);
+                }
+                catch (Exception) { face = null; }
+                if (face == null) face = SKTypeface.FromFamilyName("sans-serif", new SKFontStyle(index == 0 || index >= 4 ? SKFontStyleWeight.Bold : SKFontStyleWeight.Normal, SKFontStyleWidth.Normal, SKFontStyleSlant.Upright));
+                faceCache[index] = face;
+                return face;
+            }
+        }
+        private static int Nearest(int weight, int start, int end)
+        {
+            int best = start;
+            for (int i = start + 1; i <= end; i++) if (Math.Abs(weight - FaceWeight(i)) < Math.Abs(weight - FaceWeight(best))) best = i;
+            return best;
+        }
+        private static int FaceWeight(int index)
+        {
+            switch (index)
+            {
+                case 0: return 700;
+                case 1: return 400;
+                case 2: return 500;
+                case 3: return 600;
+                case 4: return 700;
+                case 5: return 600;
+                default: return 700;
+            }
+        }
+        private static SKTypeface Typeface(GlassFont font)
+        {
+            if (font.Face == GlassFace.Rajdhani) return Face(Nearest(font.Weight, 2, 4));
+            if (font.Face == GlassFace.Oxanium) return Face(Nearest(font.Weight, 5, 6));
+            return Face(font.Face == GlassFace.Mono ? 1 : 0);
         }
         public void Dispose() { }
     }

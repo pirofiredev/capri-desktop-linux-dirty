@@ -30,44 +30,53 @@ namespace CapriDesktop
         {
             if (args.Length >= 3 && args[0] == "--glass-shot")
             {
-                string sceneName = args[1];
-                string outPath = args[2];
-
-                IGlassScene scene = sceneName switch
+                try
                 {
-                    "menu" => new GlassMenuFixture(),
-                    "fixture" => new GlassRendererFixture(),
-                    "home" => new MainframeGlassHome(),
-                    _ => throw new ArgumentException("Unknown scene: " + sceneName + ". Available: menu, fixture, home")
-                };
+                    string sceneName = args[1];
+                    string outPath = args[2];
 
-                int width = (int)scene.Size.Width;
-                int height = (int)scene.Size.Height;
-                int scale = 2;
-
-                SKImageInfo info = new SKImageInfo(width * scale, height * scale);
-                using (SKSurface surface = SKSurface.Create(info))
-                {
-                    if (surface == null) throw new Exception("Failed to create Skia surface");
-
-                    Glass2D renderer = new Glass2D();
-                    renderer.Frame(surface, scene, 0, scale);
-
-                    using (SKImage image = surface.Snapshot())
-                    using (SKData data = image.Encode(SKEncodedImageFormat.Png, 100))
+                    IGlassScene scene = sceneName switch
                     {
-                        string dir = Path.GetDirectoryName(outPath);
-                        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                        "menu" => new GlassMenuFixture(),
+                        "fixture" => new GlassRendererFixture(),
+                        "home" => new MainframeGlassHome(),
+                        _ => throw new ArgumentException("Unknown scene: " + sceneName + ". Available: menu, fixture, home")
+                    };
 
-                        using (FileStream file = File.OpenWrite(outPath))
+                    int width = (int)scene.Size.Width;
+                    int height = (int)scene.Size.Height;
+                    int scale = 2;
+
+                    SKImageInfo info = new SKImageInfo(width * scale, height * scale);
+                    using (SKSurface surface = SKSurface.Create(info))
+                    {
+                        if (surface == null) throw new Exception("Failed to create Skia surface");
+
+                        Glass2D renderer = new Glass2D();
+                        renderer.Frame(surface, scene, 0, scale);
+
+                        using (SKImage image = surface.Snapshot())
+                        using (SKData data = image.Encode(SKEncodedImageFormat.Png, 100))
                         {
-                            data.SaveTo(file);
+                            string dir = Path.GetDirectoryName(outPath);
+                            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+
+                            using (FileStream file = File.Create(outPath))
+                            {
+                                data.SaveTo(file);
+                                file.Flush();
+                            }
                         }
                     }
-                }
 
-                Console.WriteLine("Rendered " + sceneName + " to " + outPath + " (400x300 @ 2x)");
-                return 0;
+                    Console.WriteLine("Rendered " + sceneName + " to " + outPath + " (" + width + "x" + height + " @ " + scale + "x)");
+                    return 0;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("ERROR: " + ex.GetType().Name + ": " + ex.Message);
+                    return 1;
+                }
             }
 
             ConnectChatGPT = Array.IndexOf(args, "--connect-chatgpt") >= 0;

@@ -24,39 +24,59 @@ namespace CapriDesktop
                     glass.Frame(surface, new IconProbeScene(tool.Icon), 0, 1);
                 }
             });
-            Look(checks, "HOME renders its whole page without a renderer error", delegate
+            Look(checks, "HOME renders its whole window without a renderer error", delegate
             {
                 using SKBitmap shot = Shot(1);
-                if (shot.Width != 438 || shot.Height != 704) throw new Exception("the 1x shot is " + shot.Width + "x" + shot.Height);
+                if (shot.Width != 544 || shot.Height != 1002) throw new Exception("the 1x shot is " + shot.Width + "x" + shot.Height);
                 int inked = 0;
                 for (int y = 0; y < shot.Height; y++) for (int x = 0; x < shot.Width; x++) if (shot.GetPixel(x, y).Alpha > 0) inked++;
-                if (inked < 438 * 704 / 5) throw new Exception("only " + inked + " of " + 438 * 704 + " pixels were drawn");
+                if (inked < 544 * 1002 / 5) throw new Exception("only " + inked + " of " + 544 * 1002 + " pixels were drawn");
+            });
+            Look(checks, "the window header, spine and panel chrome draw at the OG spots", delegate
+            {
+                using SKBitmap shot = Shot(1);
+                SKColor panel = shot.GetPixel(300, 200);
+                if (Math.Abs(panel.Alpha - 199) > 12 || Math.Abs(panel.Red - 52) > 12 || Math.Abs(panel.Green - 30) > 12)
+                    throw new Exception("(300,200) is " + Show(panel) + ", not the panel fill over the frost");
+                SKColor spine = shot.GetPixel(27, 400);
+                if (spine.Alpha < 200) throw new Exception("(27,400) is " + Show(spine) + ", not the spine fill");
+                SKColor rule = shot.GetPixel(100, 81);
+                if (rule.Alpha < 150) throw new Exception("(100,81) is " + Show(rule) + ", not the header rule");
+                SKColor titleRule = shot.GetPixel((int)(48 + 100), (int)(130 + 58));
+                if (titleRule.Alpha < 150) throw new Exception("(148,188) is " + Show(titleRule) + ", not the title rule");
             });
             Look(checks, "the card's plate, the strip bed and the OPEN cta sit at the Windows geometry", delegate
             {
                 using SKBitmap shot = Shot(1);
-                Same(shot, 200, 155, MainframeGlassHome.A(.32f, 24, 10, 16), 14);
-                Same(shot, 60, 12, Color.FromArgb(255, 211, 79, 75), 12);
-                Same(shot, 400, 570, Color.FromArgb(175, 20, 6, 10), 12);
-                Same(shot, 380, 550, Color.FromArgb(94, 240, 246), 14);
+                SKColor card = PagePixel(shot, 200, 155);
+                if (Math.Abs(card.Alpha - 217) > 12 || Math.Abs(card.Red - 43) > 12) throw new Exception("(200,155) is " + Show(card) + ", not card fill over the panel frost");
+                SKColor plate = PagePixel(shot, 60, 12);
+                if (Math.Abs(plate.Red - 211) > 14 || Math.Abs(plate.Green - 79) > 14 || Math.Abs(plate.Blue - 75) > 14)
+                    throw new Exception("(60,12) is " + Show(plate) + ", not the plate gradient");
+                SKColor bed = PagePixel(shot, 400, 570);
+                if (Math.Abs(bed.Alpha - 237) > 14 || Math.Abs(bed.Red - 28) > 14) throw new Exception("(400,570) is " + Show(bed) + ", not the strip bed blend");
+                SKColor cta = PagePixel(shot, 380, 550);
+                if (Math.Abs(cta.Red - 94) > 14 || Math.Abs(cta.Green - 240) > 14 || Math.Abs(cta.Blue - 246) > 14)
+                    throw new Exception("(380,550) is " + Show(cta) + ", not the OPEN cta cyan");
             });
             Look(checks, "the ALL chip's on-tint, the DO chip's off-fill and the kofi banner draw", delegate
             {
                 using SKBitmap shot = Shot(1);
-                SKColor all = shot.GetPixel(10, 240);
-                if (Math.Abs(all.Alpha - 20) > 10) throw new Exception("(10,240) is " + Show(all) + ", not the ALL chip's 8% cyan on-fill");
-                Same(shot, 90, 240, MainframeGlassHome.A(.18f, 90, 18, 28), 8);
-                SKColor kofi = shot.GetPixel(200, 596);
-                if (Math.Abs(kofi.Alpha - 24) > 12) throw new Exception("(200,596) is " + Show(kofi) + ", not the kofi banner's gold fill");
+                SKColor all = PagePixel(shot, 10, 240);
+                if (Math.Abs(all.Alpha - 202) > 12 || all.Red < 45) throw new Exception("(10,240) is " + Show(all) + ", not the ALL chip's cyan on-fill");
+                SKColor off = PagePixel(shot, 90, 240);
+                if (Math.Abs(off.Alpha - 209) > 12 || off.Red > 75) throw new Exception("(90,240) is " + Show(off) + ", not the DO chip's off-fill");
+                SKColor kofi = PagePixel(shot, 200, 596);
+                if (Math.Abs(kofi.Alpha - 205) > 14 || kofi.Red < 60) throw new Exception("(200,596) is " + Show(kofi) + ", not the kofi banner's gold fill");
             });
             Look(checks, "1x and 2x HOME shots keep their dimensions", delegate
             {
                 using (SKBitmap one = Shot(1))
                 {
-                    if (one.Width != 438 || one.Height != 704) throw new Exception("the 1x shot is " + one.Width + "x" + one.Height);
+                    if (one.Width != 544 || one.Height != 1002) throw new Exception("the 1x shot is " + one.Width + "x" + one.Height);
                 }
                 using SKBitmap two = Shot(2);
-                if (two.Width != 876 || two.Height != 1408) throw new Exception("the 2x shot is " + two.Width + "x" + two.Height + ", not 876x1408");
+                if (two.Width != 1088 || two.Height != 2004) throw new Exception("the 2x shot is " + two.Width + "x" + two.Height + ", not 1088x2004");
             });
             Look(checks, "two HOME renders come out byte-identical", delegate
             {
@@ -79,7 +99,7 @@ namespace CapriDesktop
         private static SKBitmap Shot(int scale, out byte[] png)
         {
             MainframeGlassHome home = new MainframeGlassHome();
-            using SKSurface surface = SKSurface.Create(new SKImageInfo(438 * scale, 704 * scale));
+            using SKSurface surface = SKSurface.Create(new SKImageInfo((int)(home.Size.Width * scale), (int)(home.Size.Height * scale)));
             if (surface == null) throw new Exception("Skia would not make a surface");
             using Glass2D glass = new Glass2D();
             glass.Frame(surface, home, 0, scale);
@@ -90,6 +110,8 @@ namespace CapriDesktop
             if (shot == null) throw new Exception("the HOME PNG did not decode");
             return shot;
         }
+        private static readonly PointF PageAt = new PointF(68, 270);
+        private static SKColor PagePixel(SKBitmap shot, float x, float y) { return shot.GetPixel((int)(PageAt.X + x), (int)(PageAt.Y + y)); }
         private static void Look(List<string> checks, string what, Action look)
         {
             try { look(); checks.Add("PASS glass home: " + what); }

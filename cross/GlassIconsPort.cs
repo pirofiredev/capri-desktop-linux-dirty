@@ -56,6 +56,12 @@ namespace CapriDesktop
                 new GlassPart("M11 4.2A3.2 3.2 0 0 0 6 5.6a3 3 0 0 0-2.6 4.2A3.3 3.3 0 0 0 3.6 15a3.1 3.1 0 0 0 3.2 4.1A3.2 3.2 0 0 0 11 20zM13 4.2A3.2 3.2 0 0 1 18 5.6a3 3 0 0 1 2.6 4.2A3.3 3.3 0 0 1 20.4 15a3.1 3.1 0 0 1-3.2 4.1A3.2 3.2 0 0 1 13 20zM7.4 9.1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM8.2 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM16.6 9.1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM15.8 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z", true)),
             Symbol("gifs", GlassHue.Pink, .8f,
                 new GlassPart("M4 3.5h16A1.5 1.5 0 0 1 21.5 5v10a1.5 1.5 0 0 1-1.5 1.5h-9.5l-5 4v-4H4A1.5 1.5 0 0 1 2.5 15V5A1.5 1.5 0 0 1 4 3.5zM8 7.6h2.2v2.6H8zM13.8 7.6H16v2.6h-2.2zM8.2 12h7.6a3.8 3.8 0 0 1-7.6 0z", true)),
+            Symbol("call", GlassHue.Blue, .7f,
+                new GlassPart("M6.6 2.5l3 .4 1.3 4.3-2 1.6a12 12 0 0 0 6.3 6.3l1.6-2 4.3 1.3.4 3c.1.9-.6 1.8-1.5 1.9C10.9 19.9 4.1 13.1 4.7 4c.1-.9 1-1.6 1.9-1.5z")),
+            Symbol("mods", GlassHue.Rose, .7f,
+                new GlassPart("M4 6h4V5a2 2 0 1 1 4 0v1h4v4h1a2 2 0 1 1 0 4h-1v6h-4v-1a2 2 0 1 0-4 0v1H4v-6h1a2 2 0 1 0 0-4H4z")),
+            Symbol("sliders", GlassHue.Rose, .7f,
+                new GlassPart("M3 5h18v2H3zM3 11h18v2H3zM3 17h18v2H3zM7 3.5h3v5H7zM14 9.5h3v5h-3zM9 15.5h3v5H9z")),
         };
         private static readonly Dictionary<string, GlassIcon> byName = new Dictionary<string, GlassIcon>(StringComparer.Ordinal);
         private static readonly GlassGradient[] hues =

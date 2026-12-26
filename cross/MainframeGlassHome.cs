@@ -6,7 +6,7 @@ namespace CapriDesktop
 {
     internal sealed class MainframeGlassHome : IGlassScene
     {
-        public SizeF Size => new SizeF(438, 704);
+        public SizeF Size => new SizeF(544, 1002);
         internal static readonly GlassHomeTool[] All =
         {
             new GlassHomeTool("computer", "HER COMPUTER", 0, "computer", "Her own little PC. She looks things up there first."),
@@ -44,7 +44,7 @@ namespace CapriDesktop
         private static readonly GlassFont fVal = new GlassFont(GlassFace.Mono, 400, 13, 0, 17.55f, false);
         private static readonly GlassFont fDim = new GlassFont(GlassFace.Mono, 400, 11.5f, 0, 15.525f, false);
         private static readonly GlassFont fNum = new GlassFont(GlassFace.Mono, 400, 12.5f, 0, 12.5f, false);
-        private static readonly GlassFont fTitle = new GlassFont(GlassFace.Rajdhani, 700, 22, .08f, 28, true);
+        private static readonly GlassFont fTitleRow = new GlassFont(GlassFace.Rajdhani, 700, 22, .08f, 28, true);
         private static readonly GlassFont fCount = new GlassFont(GlassFace.Rajdhani, 700, 15, 0, 19, true);
         private static readonly GlassFont fSort = new GlassFont(GlassFace.Rajdhani, 600, 11, .18f, 12.1f, true);
         private static readonly GlassFont fName = new GlassFont(GlassFace.Rajdhani, 700, 10.5f, .08f, 12.075f, true);
@@ -67,18 +67,113 @@ namespace CapriDesktop
         private static readonly GlassGradient stripBed = GlassGradient.Linear(180, new GlassStop(0, Color.FromArgb(140, 44, 10, 16)), new GlassStop(1, Color.FromArgb(184, 14, 5, 8)));
         private static readonly GlassGradient ibStripes = GlassGradient.Stripes(135, Color.FromArgb(26, 255, 95, 88), 1.5f, 5);
         private static readonly GlassPath arrow = GlassPath.Poly(0, 0, 0, 9, 6, 4.5f);
+        private static readonly string[] tabNames = { "HOME", "CALLS", "MODS", "SETTINGS" };
+        private static readonly string[] tabIcons = { "apps", "call", "mods", "sliders" };
+        private static readonly GlassFont fHeadSmall = new GlassFont(GlassFace.Title, 700, 12, .12f, 14, false);
+        private static readonly GlassFont fHeadBig = new GlassFont(GlassFace.Title, 700, 46, .05f, 46, false);
+        private static readonly GlassFont fHeadBar = new GlassFont(GlassFace.Title, 700, 14, .12f, 16, false);
+        private static readonly GlassFont fTitle = new GlassFont(GlassFace.Title, 700, 26, .05f, 29, true);
+        private static readonly GlassFont fSpine = new GlassFont(GlassFace.Title, 700, 15, .1f, 18, false);
+        private static readonly GlassFont fNav = new GlassFont(GlassFace.Rajdhani, 700, 12, .16f, 12, false);
+        private static readonly Color headInk = Color.FromArgb(240, 90, 94), capriInk = Color.FromArgb(240, 96, 90), ruleInk = Color.FromArgb(232, 66, 70);
+        private static readonly Color titleInk = Color.FromArgb(245, 128, 120), spineInk = Color.FromArgb(238, 90, 82);
+        private static readonly GlassGradient grid = GlassGradient.Stripes(0, Color.FromArgb(8, 255, 95, 88), 1, 32);
+        private static readonly GlassGradient gridX = GlassGradient.Stripes(90, Color.FromArgb(8, 255, 95, 88), 1, 32);
+        private static readonly GlassGradient lines = GlassGradient.Stripes(0, Color.FromArgb(6, 255, 255, 255), 1, 3);
+        private static readonly GlassGradient spineLines = GlassGradient.Stripes(0, Color.FromArgb(23, 40, 10, 14), 1, 3);
+        private static readonly GlassGradient ruler = GlassGradient.Stripes(90, Color.FromArgb(128, 255, 95, 88), 1, 24);
+        private static readonly GlassPath panelPath = GlassPath.Poly(0, 0, 462, 0, 484, 22, 484, 336, 476, 344, 476, 840, 456, 860, 0, 860);
+        private static readonly GlassPath spinePath = GlassPath.Poly(0, 10, 10, 0, 30, 0, 30, 860, 0, 860);
+        private static readonly PointF spineAt = new PointF(12, 130), panelAt = new PointF(48, 130);
+        private const string version = "1.0.4";
+        private void DrawHeader(GlassCanvas g)
+        {
+            g.Text(version, fHeadSmall, headInk, 12, 12);
+            g.Text("CAPRI", fHeadBig, capriInk, 12, 28);
+            g.Fill(new RectangleF(12, 80, 400, 2), ruleInk);
+            g.Fill(new RectangleF(12, 94, 44, 12), ruleInk);
+            g.Text("MAINFRAME", fHeadBar, headInk, 68, 92);
+        }
+        private void DrawSpine(GlassCanvas g)
+        {
+            g.Save();
+            g.Translate(spineAt.X, spineAt.Y);
+            g.Fill(spinePath, spineInk);
+            g.PushClip(spinePath);
+            g.Fill(new RectangleF(0, 0, 30, 860), spineLines, new RectangleF(0, 0, 30, 860));
+            g.Fill(new RectangleF(9, 420, 12, 2), Color.FromArgb(58, 20, 24));
+            g.Save();
+            g.Translate(15, 844);
+            g.RotateAt(-90, 0, 0);
+            g.Text(version, fSpine, Color.FromArgb(42, 16, 21), new RectangleF(0, -fSpine.Line / 2, 100, fSpine.Line), GlassAlign.Left, 1, false);
+            g.Restore();
+            g.Pop();
+            g.Restore();
+        }
+        private void DrawPanel(GlassCanvas g)
+        {
+            g.Save();
+            g.Translate(panelAt.X, panelAt.Y);
+            RectangleF all = new RectangleF(0, 0, 484, 860);
+            g.Fill(panelPath, Color.FromArgb(199, 52, 30, 36));
+            g.PushClip(panelPath);
+            g.Fill(all, grid, all);
+            g.Fill(all, gridX, all);
+            g.Fill(all, lines, all);
+            g.Text("HOME", fTitle, titleInk, new RectangleF(20, 16 + (34 - fTitle.Line) / 2, 250, fTitle.Line), GlassAlign.Left, 1, false);
+            g.Fill(new RectangleF(20, 58, 438, 1), Color.FromArgb(191, 232, 66, 70));
+            DrawNav(g);
+            g.Fill(new RectangleF(20, 122, 438, 4), ruler, new RectangleF(20, 122, 438, 4));
+            g.Fill(new RectangleF(20, 126, 438, 1), Color.FromArgb(115, 255, 95, 88));
+            g.Pop();
+            g.Restore();
+        }
+        private void DrawNav(GlassCanvas g)
+        {
+            KeyCap(g, new RectangleF(32, 82, 20, 20), "Q");
+            KeyCap(g, new RectangleF(426, 82, 20, 20), "E");
+            for (int i = 0; i < tabNames.Length; i++)
+            {
+                RectangleF box = new RectangleF(58 + 92 * i, 66, 86, 52);
+                bool on = i == 0;
+                Color ink = on ? Cyan : Red;
+                GlassIconsPort.Plain(g, tabIcons[i], new RectangleF(box.X + (box.Width - 20) / 2, box.Y + 8, 20, 20), ink);
+                g.Text(tabNames[i], fNav, ink, new RectangleF(box.X, box.Y + 32, box.Width, 12), GlassAlign.Center, 1, false);
+            }
+            float x = 58 + 92 * 0 + 16;
+            RectangleF bar = new RectangleF(x, 116, 54, 2);
+            g.Blur(GlassPath.Rect(bar), Color.FromArgb(179, 94, 240, 246), 6);
+            g.Fill(bar, Cyan);
+        }
+        private static void KeyCap(GlassCanvas g, RectangleF box, string cap)
+        {
+            g.Inset(box, A(.75f, 255, 95, 88), 1);
+            Txt(g, cap, fKey, Red, box, GlassAlign.Center);
+        }
         public void Draw(GlassCanvas g, double now)
         {
+            DrawHeader(g);
+            DrawSpine(g);
+            DrawPanel(g);
+            DrawPage(g);
+        }
+        public bool Moving(double now) => false;
+        private void DrawPage(GlassCanvas g)
+        {
+            g.Save();
+            g.Translate(panelAt.X + 20, panelAt.Y + 140);
+            g.PushClip(new RectangleF(-6, -6, 450, 716));
             DrawCard(g);
             DrawUsing(g);
-            DrawHeader(g);
+            DrawTitleRow(g);
             DrawChips(g);
             DrawGrid(g);
             DrawStrip(g, All[0]);
             DrawKofi(g);
             DrawFooter(g);
+            g.Pop();
+            g.Restore();
         }
-        public bool Moving(double now) => false;
         private void DrawCard(GlassCanvas g)
         {
             RectangleF card = new RectangleF(0, 0, 438, 162.4f);
@@ -144,9 +239,9 @@ namespace CapriDesktop
             if (hw > 0) g.Fill(new RectangleF(box.X, box.Y, hw, box.Height), Cyan);
             if (rw > 0) g.Fill(new RectangleF(box.X + hw, box.Y, rw, box.Height), MeterRed);
         }
-        private void DrawHeader(GlassCanvas g)
+        private void DrawTitleRow(GlassCanvas g)
         {
-            g.Text("TOOLS", fTitle, Red, new RectangleF(0, 173.4f, 80, 28), GlassAlign.Left, 1, false);
+            g.Text("TOOLS", fTitleRow, Red, new RectangleF(0, 173.4f, 80, 28), GlassAlign.Left, 1, false);
             g.Text("[12]", fCount, Cyan, new RectangleF(73.6f, 177.9f, 40, 19), GlassAlign.Left, 1, false);
             KSmall(g, new RectangleF(118, 174.4f, 108, 26), "NEONI PAD \u203a", 1);
             g.Text("SORTING", fSort, MeterRed, new RectangleF(237.1f, 181.3f, 60, 12.1f), GlassAlign.Left, 1, false);

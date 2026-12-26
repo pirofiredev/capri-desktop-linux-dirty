@@ -2,8 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using SkiaSharp;
+
 namespace CapriDesktop
 {
+    
+    
+    
     internal static class GlassIconsPort
     {
         private sealed class GlassPart
@@ -13,6 +17,7 @@ namespace CapriDesktop
             public readonly float Opacity;
             public GlassPart(string data, bool evenOdd = false, float opacity = 1) { Data = data; EvenOdd = evenOdd; Opacity = opacity; }
         }
+
         private sealed class GlassIcon
         {
             public readonly string Name;
@@ -22,7 +27,10 @@ namespace CapriDesktop
             public readonly GlassPart[] Parts;
             public GlassIcon(string name, float w, float h, GlassHue hue, float split, GlassPart[] parts) { Name = name; View = new RectangleF(0, 0, w, h); Hue = hue; Split = split; Parts = parts; }
         }
+
         private static GlassIcon Symbol(string name, GlassHue hue, float split, params GlassPart[] parts) { return new GlassIcon(name, 24, 24, hue, split, parts); }
+
+        
         private static readonly GlassIcon[] icons =
         {
             Symbol("apps", GlassHue.Rose, .7f,
@@ -62,7 +70,28 @@ namespace CapriDesktop
                 new GlassPart("M4 6h4V5a2 2 0 1 1 4 0v1h4v4h1a2 2 0 1 1 0 4h-1v6h-4v-1a2 2 0 1 0-4 0v1H4v-6h1a2 2 0 1 0 0-4H4z")),
             Symbol("sliders", GlassHue.Rose, .7f,
                 new GlassPart("M3 5h18v2H3zM3 11h18v2H3zM3 17h18v2H3zM7 3.5h3v5H7zM14 9.5h3v5h-3zM9 15.5h3v5H9z")),
+
+            
+            
+            
+            
+            Glyph("chevron-down", 9, 6, new GlassPart("M0 0h9L4.5 6z")),
+            Glyph("chevron-down-small", 8, 6, new GlassPart("M0 0h8L4 6z")),
+            Glyph("chevron-left", 6, 9, new GlassPart("M6 0v9L0 4.5z")),
+            Glyph("chevron-right", 6, 9, new GlassPart("M0 0v9l6-4.5z")),
+            Glyph("arrow-left", 8, 12, new GlassPart("M8 0v12L0 6z")),
+            Glyph("arrow-right", 8, 12, new GlassPart("M0 0v12l8-6z")),
+            Glyph("play", 8, 9, new GlassPart("M0 0v9l8-4.5z")),
+            Glyph("minimize", 12, 12, new GlassPart("M1 8.5h10v1.6H1z")),
+            Glyph("close", 12, 12, new GlassPart("M1.6.4 6 4.8 10.4.4l1.2 1.2L7.2 6l4.4 4.4-1.2 1.2L6 7.2l-4.4 4.4-1.2-1.2L4.8 6 .4 1.6z")),
+            Glyph("tick", 12, 12, new GlassPart("M1 6.4 2.4 5l2.4 2.4L9.6 2.6 11 4 4.8 10.2z")),
+            Glyph("grip", 14, 14, new GlassPart("M2 3h10v1.4H2zM2 6.3h10v1.4H2zM2 9.6h10V11H2z")),
         };
+
+        
+        
+        private static GlassIcon Glyph(string name, float w, float h, params GlassPart[] parts) { return new GlassIcon(name, w, h, GlassHue.Rose, 0, parts); }
+
         private static readonly Dictionary<string, GlassIcon> byName = new Dictionary<string, GlassIcon>(StringComparer.Ordinal);
         private static readonly GlassGradient[] hues =
         {
@@ -73,12 +102,17 @@ namespace CapriDesktop
             Gradient(0xFFE4E6, 0xFF5D66, 0xB01F2D)
         };
         private static readonly GlassGradient gloss = GlassGradient.Linear(180, new GlassStop(0, Color.White), new GlassStop(.4f, Color.FromArgb(0, Color.White)));
+
         private static Color Rgb(int value) { return Color.FromArgb(unchecked((int)0xFF000000) | value); }
+
         private static GlassGradient Gradient(int light, int mid, int dark)
         {
             return GlassGradient.Linear(180, new GlassStop(0, Rgb(light)), new GlassStop(.42f, Rgb(mid)), new GlassStop(1, Rgb(dark)));
         }
+
         static GlassIconsPort() { foreach (GlassIcon icon in icons) byName[icon.Name] = icon; }
+
+        
         private static RectangleF Fit(RectangleF box, float w, float h)
         {
             float scale = Math.Min(box.Width / w, box.Height / h);
@@ -86,18 +120,26 @@ namespace CapriDesktop
             h *= scale;
             return new RectangleF(box.X + (box.Width - w) / 2, box.Y + (box.Height - h) / 2, w, h);
         }
+
+        
         internal static void Plain(GlassCanvas g, string name, RectangleF box, Color colour)
         {
             Draw(g, byName[name], box, colour, null, 0, false);
         }
+
+        
         internal static void Rich(GlassCanvas g, string name, RectangleF box, GlassHue hue, float splitPx)
         {
             Draw(g, byName[name], box, Color.Empty, hues[(int)hue], splitPx, true);
         }
+
+        
         internal static void Fill(GlassCanvas g, string name, RectangleF box, GlassHue hue)
         {
             Draw(g, byName[name], box, Color.Empty, hues[(int)hue], 0, false);
         }
+
+        
         internal static void Glow(GlassCanvas g, RectangleF tile, GlassHue hue, float opacity)
         {
             int alpha = (int)(Math.Min(1, Math.Max(0, opacity)) * 255 + .5f);
@@ -112,6 +154,8 @@ namespace CapriDesktop
             }
             finally { g.Restore(); }
         }
+
+        
         private static void Draw(GlassCanvas g, GlassIcon icon, RectangleF box, Color colour, GlassGradient gradient, float split, bool shine)
         {
             if (icon == null || box.Width <= 0 || box.Height <= 0) return;
@@ -132,6 +176,7 @@ namespace CapriDesktop
             }
             finally { g.Restore(); }
         }
+
         private static void Fringe(GlassCanvas g, GlassIcon icon, float dx, Color colour, float alpha)
         {
             g.Save();
@@ -144,6 +189,7 @@ namespace CapriDesktop
             }
             finally { g.Restore(); }
         }
+
         private static void Layer(GlassCanvas g, GlassIcon icon, Color colour, GlassGradient fill, float alpha)
         {
             foreach (GlassPart part in icon.Parts)
@@ -159,6 +205,7 @@ namespace CapriDesktop
                 finally { if (a != 1) g.Pop(); }
             }
         }
+
         internal static int Count { get { return icons.Length; } }
     }
 }

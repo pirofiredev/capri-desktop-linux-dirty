@@ -184,7 +184,84 @@ namespace CapriDesktop
             g.Fill(new RectangleF(20, 122, 438, 4), ruler, new RectangleF(20, 122, 438, 4));
             g.Fill(new RectangleF(20, 126, 438, 1), Color.FromArgb(115, 255, 95, 88));
             g.Pop();
+            
+            
+            
+            
+            DrawOutline(g);
             g.Restore();
+        }
+
+        
+
+        
+        
+        private static readonly float[] outline =
+        {
+            .75f, .75f, 461.69f, .75f, 483.25f, 22.31f, 483.25f, 335.69f, 475.25f, 343.69f,
+            475.25f, 839.69f, 455.69f, 859.25f, .75f, 859.25f
+        };
+        private static readonly float TraceMs = 620, TraceDelayMs = 90, TraceLength = 2700;
+        private static float[] lengths;
+        private static float perimeter;
+        private static GlassPath fullOutline;
+
+        
+        private static void MeasureOutline()
+        {
+            int n = outline.Length / 2;
+            lengths = new float[n];
+            float total = 0;
+            for (int i = 1; i < n; i++)
+            {
+                float dx = outline[i * 2] - outline[(i - 1) * 2], dy = outline[i * 2 + 1] - outline[(i - 1) * 2 + 1];
+                total += (float)Math.Sqrt(dx * dx + dy * dy);
+                lengths[i] = total;
+            }
+            float cx = outline[0] - outline[(n - 1) * 2], cy = outline[1] - outline[(n - 1) * 2 + 1];
+            perimeter = total + (float)Math.Sqrt(cx * cx + cy * cy);
+        }
+
+        
+        
+        private static GlassPath OutlinePath(float length)
+        {
+            int n = outline.Length / 2;
+            if (length >= perimeter - .01f)
+            {
+                if (fullOutline == null) fullOutline = GlassPath.Poly(outline);
+                return fullOutline;
+            }
+            GlassPath p = new GlassPath().Move(outline[0], outline[1]);
+            for (int i = 1; i < n; i++)
+            {
+                if (lengths[i] <= length) { p.Line(outline[i * 2], outline[i * 2 + 1]); continue; }
+                float seg = lengths[i] - lengths[i - 1];
+                float k = seg <= 0 ? 0 : (length - lengths[i - 1]) / seg;
+                p.Line(outline[(i - 1) * 2] + (outline[i * 2] - outline[(i - 1) * 2]) * k,
+                       outline[(i - 1) * 2 + 1] + (outline[i * 2 + 1] - outline[(i - 1) * 2 + 1]) * k);
+                break;
+            }
+            return p;
+        }
+
+        
+        private static float Trace(float t) { return TraceLength * (1 - GlassEase.Out.At(t)); }
+
+        
+        
+        private void DrawOutline(GlassCanvas g)
+        {
+            if (lengths == null) MeasureOutline();
+            float shown = 1;
+            if (GlassUi.Full)
+            {
+                float r = anim.Run("boot", TraceDelayMs, TraceMs, ui.Now);
+                if (r >= 0 && r < 1) shown = 1 - Trace(r) / TraceLength;
+            }
+            if (shown <= 0) return;
+            if (shown >= .999f) { g.Stroke(OutlinePath(perimeter), ruleInk, 1.5f); return; }
+            g.Stroke(OutlinePath(perimeter * shown), ruleInk, 1.5f);
         }
 
         
@@ -207,11 +284,16 @@ namespace CapriDesktop
                 }
             }
             
-            float x = 58 + 92 * tab + 16;
+            
+            
+            float x = anim.Value("navbar", NavX(tab), GlassMoves.NavSnapMs, GlassEase.Snap, GlassKind.Move, ui.Now);
             RectangleF bar = new RectangleF(x, 116, 54, 2);
             g.Blur(GlassPath.Rect(bar), Color.FromArgb(179, 94, 240, 246), 6);
             g.Fill(bar, Cyan);
         }
+
+        
+        private static float NavX(int index) { return 58 + 92 * index + 16; }
 
         
         private int tab;
@@ -369,10 +451,15 @@ namespace CapriDesktop
             for (int i = 0; i < 3; i++)
             {
                 float x = slots[i];
-                g.Text(names[i], fLbl, LblRed, new RectangleF(x, 140.4f, 40, 11.4f), GlassAlign.Left, 1, false);
-                RectangleF meter = new RectangleF(x + 26, 144.1f, 36, 4);
+                
+                
+                
+                float lw = g.Measure(names[i], fLbl, 200, 1).Width;
+                g.Text(names[i], fLbl, LblRed, new RectangleF(x, 140.4f, lw + 2, 11.4f), GlassAlign.Left, 1, false);
+                float mx = x + lw + 6;
+                RectangleF meter = new RectangleF(mx, 144.1f, 36, 4);
                 Mini(g, meter, hers[i], rest[i]);
-                g.Text(useNum[i], fNum, Salmon, new RectangleF(meter.Right + 6, 139.9f, 60, 12.5f), GlassAlign.Left, 1, true);
+                g.Text(useNum[i], fNum, Salmon, new RectangleF(mx + 42, 139.9f, 60, 12.5f), GlassAlign.Left, 1, true);
             }
             g.Save();
             g.Translate(422, 141.6f);

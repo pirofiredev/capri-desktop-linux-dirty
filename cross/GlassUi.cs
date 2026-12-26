@@ -837,6 +837,14 @@ namespace CapriDesktop
                 try { GlassIconsPort.Fill(G, icon, ib, hue.Value); }
                 catch (KeyNotFoundException) { }
             }
+            else if (!string.IsNullOrEmpty(icon))
+            {
+                
+                
+                
+                try { GlassIconsPort.Plain(G, icon, ib, ink); }
+                catch (KeyNotFoundException) { }
+            }
             G.Restore();
             string number = count >= 0 ? count.ToString() : null;
             float lw = Measure(text, fChip), sp = number == null ? 0 : 4, nw = number == null ? 0 : Measure(number, fChip);

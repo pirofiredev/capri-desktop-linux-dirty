@@ -137,6 +137,13 @@
     <AvaloniaResource Include="../assets/fonts/CapriMainframe-Bold.ttf" Link="Assets/CapriMainframe-Bold.ttf" />
     <AvaloniaResource Include="../assets/fonts/ShareTechMono-Regular.ttf" Link="Assets/ShareTechMono-Regular.ttf" />
     <AvaloniaResource Include="../assets/fonts/Barlow*.ttf" Link="Assets/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../assets/fonts/CapriMainframe-Bold.ttf" LogicalName="Capri.Font.Title.ttf" />
+    <EmbeddedResource Include="../assets/fonts/ShareTechMono-Regular.ttf" LogicalName="Capri.Font.Mono.ttf" />
+    <EmbeddedResource Include="../assets/fonts/Rajdhani-Medium.ttf" LogicalName="Capri.Font.Rajdhani-Medium.ttf" />
+    <EmbeddedResource Include="../assets/fonts/Rajdhani-SemiBold.ttf" LogicalName="Capri.Font.Rajdhani-SemiBold.ttf" />
+    <EmbeddedResource Include="../assets/fonts/Rajdhani-Bold.ttf" LogicalName="Capri.Font.Rajdhani-Bold.ttf" />
+    <EmbeddedResource Include="../assets/fonts/Oxanium-SemiBold.ttf" LogicalName="Capri.Font.Oxanium-SemiBold.ttf" />
+    <EmbeddedResource Include="../assets/fonts/Oxanium-Bold.ttf" LogicalName="Capri.Font.Oxanium-Bold.ttf" />
     <EmbeddedResource Include="../assets/fonts/Barlow-OFL.txt" LogicalName="Capri.Font.Barlow-OFL.txt" />
   </ItemGroup>
   <PropertyGroup>

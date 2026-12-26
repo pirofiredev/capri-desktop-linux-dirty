@@ -16,6 +16,8 @@ namespace CapriDesktop
             failed += TestDropdown();
             failed += TestNavbar();
             failed += TestOutline();
+            failed += TestIsolation();
+            failed += TestFold();
             failed += TestWrap();
             Console.WriteLine(failed == 0 ? "=== All Stage 6.3 Tests Passed ===" : $"=== Stage 6.3 Tests Failed: {failed} ===");
             if (failed > 0) Environment.Exit(1);
@@ -170,6 +172,179 @@ namespace CapriDesktop
                 return 1;
             }
             Console.WriteLine($"PASS: red outline strokes the full rim at rest (boot partial: {partial})");
+            return 0;
+        }
+
+        
+        
+        
+        
+        
+        
+        private static int TestIsolation()
+        {
+            var home = new GlassUiLiveHome();
+            var surface = SKSurface.Create(new SKImageInfo(484, 860, SKColorType.Rgba8888, SKAlphaType.Premul));
+            var g = new Glass2D();
+            void Step(double t) => g.Frame(surface, home, t, 1);
+            void Click(PointF at, double t)
+            {
+                home.Mouse = at;
+                Step(t);
+                home.Pressed = true; home.Down = true;
+                Step(t);
+                home.Pressed = false; home.Released = true;
+                Step(t);
+                home.Released = false; home.Down = false;
+            }
+            byte[] GridBand()
+            {
+                using SKImage img = surface.Snapshot();
+                using SKBitmap bm = SKBitmap.FromImage(img);
+                
+                
+                RectangleF band = new RectangleF(0, 440, 484, 170);
+                using SKBitmap part = new SKBitmap(new SKImageInfo((int)band.Width, (int)band.Height));
+                img.ReadPixels(part.Info, part.GetPixels(), (int)part.RowBytes, (int)band.X, (int)band.Y);
+                byte[] b = new byte[part.ByteCount];
+                System.Runtime.InteropServices.Marshal.Copy(part.GetPixels(), b, 0, b.Length);
+                return b;
+            }
+            bool Same(byte[] a, byte[] b) { for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false; return true; }
+
+            for (double t = 0; t <= 900; t += 100) Step(t);
+
+            
+            
+            
+            Click(new PointF(388, 327.4f), 900);          
+            Click(new PointF(388, 380), 1500);            
+            for (double t = 1550; t <= 2100; t += 50) Step(t);
+            byte[] before = GridBand();
+            Step(2150);
+            byte[] after = GridBand();
+            if (!Same(before, after))
+            {
+                Console.WriteLine("FAIL: sort pick re-dealt the grid (band changed after settle)");
+                return 1;
+            }
+            Console.WriteLine("PASS: sort pick animates only the dropdown (grid band frozen)");
+
+            
+            Click(new PointF(112, 233.4f), 2200);          
+            for (double t = 2250; t <= 2700; t += 50) Step(t);
+            before = GridBand();
+            Step(2750);
+            after = GridBand();
+            if (!Same(before, after))
+            {
+                Console.WriteLine("FAIL: chip click re-dealt the grid (band changed after settle)");
+                return 1;
+            }
+            Console.WriteLine("PASS: chip click animates only the chip ring/pop (grid band frozen)");
+            return 0;
+        }
+
+        
+        
+        
+        
+        private static int TestFold()
+        {
+            var home = new GlassUiLiveHome();
+            var surface = SKSurface.Create(new SKImageInfo(484, 860, SKColorType.Rgba8888, SKAlphaType.Premul));
+            var g = new Glass2D();
+            void Step(double t) => g.Frame(surface, home, t, 1);
+            void Click(PointF at, double t)
+            {
+                home.Mouse = at;
+                Step(t);
+                home.Pressed = true; home.Down = true;
+                Step(t);
+                home.Pressed = false; home.Released = true;
+                Step(t);
+                home.Released = false; home.Down = false;
+            }
+            
+            
+            
+            SKBitmap Snapshot() { using SKImage img = surface.Snapshot(); return SKBitmap.FromImage(img); }
+            int Changed(SKBitmap a, SKBitmap b, int y0, int y1)
+            {
+                int diff = 0;
+                for (int y = y0; y < y1; y++)
+                    for (int x = 318; x < 458; x++)
+                    {
+                        SKColor ca = a.GetPixel(x, y), cb2 = b.GetPixel(x, y);
+                        if (Math.Abs(ca.Alpha - cb2.Alpha) > 25 || Math.Abs(ca.Red - cb2.Red) > 25) diff++;
+                    }
+                return diff;
+            }
+            SKBitmap before, after;
+
+            for (double t = 0; t <= 900; t += 100) Step(t);
+
+            
+            
+            
+            Click(new PointF(388, 327.4f), 900);   
+            for (double t = 1000; t <= 1300; t += 50) Step(t);   
+            
+            SKBitmap prePick = Snapshot();
+
+            home.Mouse = new PointF(388, 380);      
+            Step(1300);
+            home.Pressed = true; home.Down = true; Step(1300);
+            home.Pressed = false; home.Released = true; Step(1300);   
+            home.Released = false; home.Down = false;
+
+            
+            
+            
+            
+            before = Snapshot();
+            Step(1350);
+            after = Snapshot();
+            int topChange = Changed(before, after, 345, 376);      
+            int bottomChange = Changed(before, after, 376, 404);   
+            if (topChange + bottomChange == 0)
+            {
+                Console.WriteLine("FAIL: menu did not fold (no repaint between frames after pick)");
+                return 1;
+            }
+            for (double t = 1400; t <= 1700; t += 50) Step(t);
+            SKBitmap settled = Snapshot();
+            
+            
+            int settleVsOpen = Changed(prePick, settled, 345, 431);
+            if (settleVsOpen == 0)
+            {
+                Console.WriteLine("FAIL: menu card still drawn after fold settled (band equals the open frame)");
+                return 1;
+            }
+            Console.WriteLine($"PASS: changed pick folds the menu out (mid-fold repaint top {topChange} / bottom {bottomChange}, settle vs open clears {settleVsOpen} px)");
+
+            
+            
+            
+            Click(new PointF(388, 327.4f), 1800);  
+            for (double t = 1850; t <= 2150; t += 50) Step(t);
+            home.Mouse = new PointF(388, 380);
+            Step(2150);
+            home.Pressed = true; home.Down = true; Step(2150);
+            home.Pressed = false; home.Released = true; Step(2150);   
+            home.Released = false; home.Down = false;
+            before = Snapshot();
+            Step(2200);
+            after = Snapshot();
+            int sameChange = Changed(before, after, 345, 431);
+            if (sameChange == 0)
+            {
+                Console.WriteLine("FAIL: same-option pick insta-dropped the menu (no fold)");
+                return 1;
+            }
+            for (double t = 2250; t <= 2600; t += 50) Step(t);
+            Console.WriteLine("PASS: same-option pick folds the card (no item pull-out replay)");
             return 0;
         }
 

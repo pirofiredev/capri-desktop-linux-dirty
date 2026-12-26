@@ -85,9 +85,14 @@ namespace CapriDesktop
             Step(home, g, surface, 900);
             home.Released = false; home.Down = false;
             if (home.Clicks != 1) { Console.WriteLine($"FAIL: chip click not registered (clicks={home.Clicks})"); return 1; }
-            Step(home, g, surface, 900);
-            if (!home.Moving(900)) { Console.WriteLine("FAIL: chip switch did not re-deal the grid"); return 1; }
-            Console.WriteLine("PASS: chip switch click registers + grid re-deals");
+            
+            
+            
+            
+            
+            for (double t = 950; t <= 1300; t += 50) Step(home, g, surface, t);
+            if (home.Moving(1300)) { Console.WriteLine("FAIL: chip switch re-dealt the whole grid (Deal still moving at t+400)"); return 1; }
+            Console.WriteLine("PASS: chip switch click registers + board swaps instantly (no re-deal)");
             return 0;
         }
 

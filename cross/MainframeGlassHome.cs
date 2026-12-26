@@ -451,10 +451,15 @@ namespace CapriDesktop
             for (int i = 0; i < 3; i++)
             {
                 float x = slots[i];
-                g.Text(names[i], fLbl, LblRed, new RectangleF(x, 140.4f, 40, 11.4f), GlassAlign.Left, 1, false);
-                RectangleF meter = new RectangleF(x + 26, 144.1f, 36, 4);
+                
+                
+                
+                float lw = g.Measure(names[i], fLbl, 200, 1).Width;
+                g.Text(names[i], fLbl, LblRed, new RectangleF(x, 140.4f, lw + 2, 11.4f), GlassAlign.Left, 1, false);
+                float mx = x + lw + 6;
+                RectangleF meter = new RectangleF(mx, 144.1f, 36, 4);
                 Mini(g, meter, hers[i], rest[i]);
-                g.Text(useNum[i], fNum, Salmon, new RectangleF(meter.Right + 6, 139.9f, 60, 12.5f), GlassAlign.Left, 1, true);
+                g.Text(useNum[i], fNum, Salmon, new RectangleF(mx + 42, 139.9f, 60, 12.5f), GlassAlign.Left, 1, true);
             }
             g.Save();
             g.Translate(422, 141.6f);
@@ -486,9 +491,11 @@ namespace CapriDesktop
             int chosen = ui.Dropdown("home.sort", new RectangleF(298, 173.4f, 140, 28), Sorts[sort], Sorts, sort);
             if (chosen >= 0 && chosen != sort && chosen < Sorts.Length)
             {
+                
+                
+                
+                
                 sort = chosen;
-                anim.Play(Deal, now);
-                anim.Play(Count, now);
             }
         }
 
@@ -624,12 +631,13 @@ namespace CapriDesktop
         }
 
         
+        
+        
+        
         private void SetChip(int index)
         {
             if (index == chip) return;
             chip = index;
-            anim.Play(Deal, now);
-            anim.Play(Count, now);
         }
 
         

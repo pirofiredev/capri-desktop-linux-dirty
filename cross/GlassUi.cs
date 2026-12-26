@@ -204,7 +204,8 @@ namespace CapriDesktop
         
         internal bool Escape()
         {
-            if (openMenu != null) { closeMenu = openMenu; return true; }
+            
+            if (openMenu != null) { StartFold(openMenu, lastMenu, lastOptions, lastCurrent, lastHot, false); return true; }
             return false;
         }
 
@@ -606,7 +607,34 @@ namespace CapriDesktop
         }
         private readonly List<GlassOverlay> overlays = new List<GlassOverlay>();
         private string openMenu, closeMenu;
+        
+        
+        
+        
+        
+        private string foldingMenu;
+        private RectangleF foldMenu;
+        private string[] foldOptions;
+        private int foldCurrent, foldHot;
+        private bool foldChanged;
         private int menuHot;
+        
+        private RectangleF lastMenu;
+        private string[] lastOptions;
+        private int lastCurrent, lastHot;
+
+        private void StartFold(string id, RectangleF menu, string[] options, int current, int hot, bool changed)
+        {
+            openMenu = null;
+            closeMenu = null;
+            foldingMenu = id;
+            foldMenu = menu;
+            foldOptions = options;
+            foldCurrent = current;
+            foldHot = hot;
+            foldChanged = changed;
+            Anim.Play(id + ".fold", Now);
+        }
 
         internal bool MenuOpen { get { return openMenu != null; } }
 
@@ -626,12 +654,15 @@ namespace CapriDesktop
 
         
         
+        
+        
         internal int Dropdown(string id, RectangleF box, string label, string[] options, int index)
         {
             bool click = Interact(id, box, true, KindMenu);
             bool open = openMenu == id;
+            bool folding = foldingMenu == id;
             bool byKey = false;
-            if (!open && Focus == id)
+            if (!open && !folding && Focus == id)
                 for (int i = 0; i < Events.Count; i++)
                     if (!Events[i].IsChar && (Events[i].Key == "Enter" || Events[i].Key == "Space")) { click = true; byKey = true; }
             bool hot = IsHot(id);
@@ -642,7 +673,8 @@ namespace CapriDesktop
             G.Inset(box, rim, 1);
             string shown = !string.IsNullOrEmpty(label) ? label : (options != null && index >= 0 && index < options.Length ? options[index] : "");
             Txt(shown, fDrop, Ink, new RectangleF(box.X + 10, box.Y, box.Width - 36, box.Height), GlassAlign.Left);
-            float turn = Anim.Value(id + ".t", open ? 1f : 0f, GlassMoves.RailMs + 20, GlassEase.Out, GlassKind.Move, Now);
+            
+            float turn = Anim.Value(id + ".t", open || folding ? 1f : 0f, GlassMoves.RailMs + 20, GlassEase.Out, GlassKind.Move, Now);
             G.Save();
             G.RotateAt(GlassMoves.DropAngle * turn, box.Right - 10 - 4.5f, box.Y + box.Height / 2);
             try { GlassIconsPort.Plain(G, "chevron-down", new RectangleF(box.Right - 10 - 9, box.Y + (box.Height - 6) / 2, 9, 6), Ink); }
@@ -650,14 +682,29 @@ namespace CapriDesktop
             G.Restore();
             if (click)
             {
-                if (open) closeMenu = id;
+                if (open)
+                {
+                    
+                    StartFold(id, lastMenu, lastOptions, lastCurrent, lastHot, false);
+                }
+                else if (folding) {  }
                 else { openMenu = id; menuHot = byKey ? Math.Max(0, index) : -1; Anim.Play(id + ".drop", Now); }
+                if (!open || !folding) return result;
+            }
+            if (!open)
+            {
+                if (!folding || options == null) return result;
+                
+                string foldKey = id; RectangleF foldRect = foldMenu; string[] foldList = foldOptions; int foldCur = foldCurrent, foldHotItem = foldHot; bool foldPick = foldChanged;
+                float ox = offsetX, oy = offsetY;
+                overlays.Add(new GlassOverlay { X = ox, Y = oy, Draw = delegate { DrawMenuFold(foldKey, foldRect, foldList, foldCur, foldHotItem, foldPick); } });
                 return result;
             }
-            if (!open || options == null) return result;
             float mw = box.Width, mh = 8 + options.Length * 28;
             RectangleF menu = new RectangleF(box.Right - mw, box.Y + 32, mw, mh);
-            if (Pressed && !menu.Contains(Mouse) && !box.Contains(Mouse)) closeMenu = id;
+            
+            
+            if (Pressed && !menu.Contains(Mouse) && !box.Contains(Mouse) && foldingMenu != id) { StartFold(id, menu, options, index, menuHot, false); return result; }
             if (Focus == id)
             {
                 for (int i = 0; i < Events.Count; i++)
@@ -666,7 +713,12 @@ namespace CapriDesktop
                     if (e.IsChar) continue;
                     if (e.Key == "Down") menuHot = Math.Min(options.Length - 1, menuHot + 1);
                     else if (e.Key == "Up") menuHot = Math.Max(0, menuHot - 1);
-                    else if ((e.Key == "Enter" || e.Key == "Space") && menuHot >= 0 && menuHot < options.Length) { result = menuHot; closeMenu = id; }
+                    else if ((e.Key == "Enter" || e.Key == "Space") && menuHot >= 0 && menuHot < options.Length)
+                    {
+                        result = menuHot;
+                        StartFold(id, menu, options, index, menuHot, menuHot != index);
+                        return result;
+                    }
                 }
             }
             int hotItem = -1;
@@ -676,14 +728,21 @@ namespace CapriDesktop
                 string oid = id + ".o" + i;
                 bool oc = Interact(oid, o, false, KindButton);
                 if (IsHot(oid)) hotItem = i;
-                if (oc) { result = i; closeMenu = id; }
+                if (oc)
+                {
+                    result = i;
+                    
+                    StartFold(id, menu, options, index, i, i != index);
+                    return result;
+                }
             }
             if (hotItem >= 0) menuHot = hotItem;
             string[] list = options;
             int current = index;
             string key = id;
-            float ox = offsetX, oy = offsetY;
-            overlays.Add(new GlassOverlay { X = ox, Y = oy, Draw = delegate { DrawMenu(key, menu, list, current, menuHot); } });
+            float x = offsetX, y = offsetY;
+            lastMenu = menu; lastOptions = options; lastCurrent = index; lastHot = menuHot;
+            overlays.Add(new GlassOverlay { X = x, Y = y, Draw = delegate { DrawMenu(key, menu, list, current, menuHot); } });
             return result;
         }
 
@@ -711,6 +770,51 @@ namespace CapriDesktop
                 G.Translate(0, op.Y);
                 bool hovered = IsHot(oid) || hotItem == i;
                 Color fill = Tween(oid + ".f", hovered ? A(.14f, 255, 95, 88) : A(0, 255, 95, 88), GlassMoves.LightMs);
+                G.Fill(o, fill);
+                Txt(options[i], fDrop, i == current ? Cyan : Ink, new RectangleF(o.X + 10, o.Y, o.Width - 10, o.Height), GlassAlign.Left);
+                G.Restore();
+                G.Pop();
+            }
+            G.Restore();
+            G.Pop();
+        }
+
+        
+        
+        
+        
+        
+        private void DrawMenuFold(string id, RectangleF menu, string[] options, int current, int hotItem, bool changed)
+        {
+            float t = Anim.Run(id + ".fold", 0, Full ? GlassMoves.DropMs : GlassMoves.ReducedInMs, Now);
+            if (t < 0) t = 0;
+            if (t >= 1) { foldingMenu = null; return; }   
+            float k = 1 - t;
+            GlassPose pose = Full ? GlassMoves.Drop(k) : new GlassPose(GlassMoves.FadeOut(t));
+            G.PushOpacity(pose.Opacity);
+            G.Save();
+            G.Translate(0, pose.Y);
+            if (pose.ScaleY != 1) G.ScaleAt(1, pose.ScaleY, menu.X + menu.Width * GlassMoves.DropOriginX, menu.Y);
+            G.Blur(GlassPath.Rect(new RectangleF(menu.X, menu.Y + 10, menu.Width, menu.Height)), A(.55f, 0, 0, 0), 14);
+            G.Fill(menu, Deep);
+            G.Inset(menu, Red, 1);
+            for (int i = 0; i < options.Length; i++)
+            {
+                RectangleF o = new RectangleF(menu.X + 4, menu.Y + 4 + i * 28, menu.Width - 8, 28);
+                float itemT = 1;
+                if (changed)
+                {
+                    
+                    float ot = Full ? Anim.Run(id + ".fold", GlassMoves.DropDelay(i), GlassMoves.DropItemMs, Now) : -1;
+                    if (ot >= 0) itemT = ot >= 1 ? 0 : 1 - ot;   
+                    else if (Full) itemT = 0;
+                }
+                if (itemT <= 0) continue;
+                GlassPose op = changed ? GlassMoves.Up(itemT) : new GlassPose(pose.Opacity);
+                G.PushOpacity(op.Opacity);
+                G.Save();
+                G.Translate(0, op.Y);
+                Color fill = A(0, 255, 95, 88);
                 G.Fill(o, fill);
                 Txt(options[i], fDrop, i == current ? Cyan : Ink, new RectangleF(o.X + 10, o.Y, o.Width - 10, o.Height), GlassAlign.Left);
                 G.Restore();
